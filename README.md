@@ -28,6 +28,8 @@ In ComfyUI, open **Templates**, search for [MiniMax H3: Image to Video](https://
 
 Cell 3 checks free disk space and verifies SHA-256 checksums. Rerunning it in the same VM reuses verified files. A fresh VM needs the full download again.
 
+Downloads work without an account. To use gated models or get higher Hub rate limits, add a [Hugging Face read token](https://huggingface.co/settings/tokens) as a Colab secret named `HF_TOKEN` (🔑 in the left sidebar) and allow notebook access. The notebook picks it up automatically.
+
 ## PixelAI H3 Face Fix
 
 Check `download_face_fix` in cell 3. Allow **~75 GiB** of free space for Face Fix alone or **~113 GiB** for both workflows after installing ComfyUI. Both use the same audio and video VAEs. Choose a high-RAM runtime with a large NVIDIA GPU if available.
