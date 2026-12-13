@@ -1,0 +1,45 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+.cloudflared/
+.claude/settings.local.json
+.mcp.local.json
+.tokensave/
+.serena/
+
+# Notebooks and Python
+.ipynb_checkpoints/
+Copy of *.ipynb
+*.local.ipynb
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# ComfyUI runtime, weights and generated files
+/ComfyUI/
+/comfy-venv/
+/comfy-tools-*/
+/models/
+/input/
+/output/
+/temp/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.log
+
+# Editors and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
