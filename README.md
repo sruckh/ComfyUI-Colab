@@ -8,8 +8,10 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. Choose **Runtime → Run all**. The last cell checks that ComfyUI is using CUDA, Manager is responding, and the public link blocks anonymous access.
-4. Click **Open ComfyUI** in that cell. Sign in as `comfy` with the password shown there. **Keep the cell running and its output private.**
+3. Choose **Runtime → Run all**. Wait for **✅ ComfyUI is ready**. The last cell checks CUDA, Manager, the frontend page and its JavaScript, and the password protection on the public link.
+4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
+
+**The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
 
 Use the Colab button for the latest notebook, or choose **File → Save a copy in Drive** to keep your own edits.
 
