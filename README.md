@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select the workflows you want **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). For [Face Fix](#pixelai-h3-face-fix) alone, uncheck `download_minimax_h3` and check `download_face_fix`. Leave both unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select the workflows you want **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). Check `download_face_fix` for [Face Fix](#pixelai-h3-face-fix) or `download_perfect_face` for [Perfect Face Refine](#h3-perfect-face-refine), and uncheck `download_minimax_h3` if you don't need it. Leave all unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
@@ -39,6 +39,14 @@ Open **Workflows → PixelAI_H3_FaceFix.json** in ComfyUI. Upload a clip **with 
 Cell 3 installs pinned versions of [PixelAI Face Fix](https://github.com/Pixelailabs/ComfyUI-H3-FaceFix-PixelAILabs), H3 FaceRefine, MaskVidExperiments, VOSR2, KJNodes, VideoHelperSuite and Impact Subpack. It downloads the INT8 Qwen3-VL encoder, Singularity v2, Pika Flex Turbo 8-step LoRA, SAM 3.1, YOLO face detector, VOSR2 bundle and InsightFace `buffalo_l`. [InsightFace pretrained weights](https://github.com/deepinsight/insightface/tree/master/model_zoo) are for non-commercial research only.
 
 SageAttention 2 may take several minutes to compile. If its build or GPU test fails, open **PixelAI_H3_FaceFix_no_Sage.json** instead. That copy bypasses only the SageAttention patch and may use more VRAM.
+
+## H3 Perfect Face Refine
+
+Check `download_perfect_face` in cell 3. It needs **~55 GiB** on its own. Files it shares with the other workflows (text encoder, audio VAE, Pika LoRA, SAM 3.1, VOSR2) download once. All three workflows together need ~138 GiB.
+
+Open **Workflows → H3_Perfect_Face_Refine.json**. Upload a character picture, write a prompt, then run the workflow. The first pass makes a clip with [Singularity Ref2VA v1.3](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity) and SelfLift. The second pass tracks the face with SAM 3.1, regenerates it with CodecOPSD and the FaceSwap LoRA, upscales it with VOSR2 and stitches it back. The workflow comes from [amao2001/ganloss-latent-space](https://github.com/amao2001/ganloss-latent-space/blob/main/workflow/2026-12-14%20perfect%20face%20refine/minimax_h3_r2v_perfect_face_refine.json). The saved copy points its VAE loader at `minimax_h3_sol_vae_int8_convrot.safetensors`.
+
+Cell 3 adds pinned [SelfLift](https://github.com/facok/comfyui-SelfLift) and [CodecOPSD](https://github.com/Kiteretsu77/CodecOPSD) nodes to the shared KJNodes, VideoHelperSuite, MaskVidExperiments and VOSR2 packs. CodecOPSD uses SageAttention when the build succeeds and ComfyUI's attention otherwise. [CodecOPSD's license](https://github.com/Kiteretsu77/CodecOPSD/blob/main/LICENSE) allows research use only, and SelfLift publishes no license.
 
 ## Save your work and shut down
 
