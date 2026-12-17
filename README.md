@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select the workflows you want **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). Check `download_face_fix` for [Face Fix](#pixelai-h3-face-fix) or `download_perfect_face` for [Perfect Face Refine](#h3-perfect-face-refine), and uncheck `download_minimax_h3` if you don't need it. Leave all unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Steppe H3 Video](#steppe-h3-video), [Face Fix](#pixelai-h3-face-fix) or [Perfect Face Refine](#h3-perfect-face-refine). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked and Steppe off to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
@@ -30,9 +30,18 @@ Cell 3 checks free disk space and verifies SHA-256 checksums. Rerunning it in th
 
 Downloads work without an account. To use gated models or get higher Hub rate limits, add a [Hugging Face read token](https://huggingface.co/settings/tokens) as a Colab secret named `HF_TOKEN` (🔑 in the left sidebar) and allow notebook access. The notebook picks it up automatically.
 
+## Steppe H3 Video
+
+Set `steppe_h3` in cell 3 (default **Off**). Both options install [ComfyUI-Steppe 1.4.1](https://github.com/TensorForger/ComfyUI-Steppe/tree/42e290d3c7d11fe8fec4f3a74e5493027f5e7542) and download [TensorForger’s 4-step model](https://huggingface.co/TensorForger/Steppe-H3-Video) to `models/latent_upscale_models/steppe_h3_video_259M_4step.safetensors`.
+
+- **Upscaler only** (~496 MiB) leaves your workflow unchanged. In an H3 video graph, connect **Load Steppe Upscaler** and the video output of **Separate AV Latent** to **Steppe Upscale Latent**, then feed the result to **VAE Decode**. Keep audio separate. Enable **spatial** for 2× width and height. For **temporal**, use at least 22 input frames and double the output FPS in **Create Video**.
+- **Full example** (~38 GiB alone, ~20 GiB extra with Image to Video) also downloads MiniMax H3 Ref2VA, the Qwen encoder and both VAEs, reusing shared files. Open **Workflows → h3_video_steppe_upscale_spatiotemporal.json** and run the sample prompt to compare the original (384 × 544, 16 fps) with the upscaled clip (768 × 1088, 32 fps).
+
+The weights are subject to the [MiniMax H3 Community License](https://huggingface.co/TensorForger/Steppe-H3-Video/blob/main/LICENSE).
+
 ## PixelAI H3 Face Fix
 
-Check `download_face_fix` in cell 3. Allow **~75 GiB** of free space for Face Fix alone or **~113 GiB** for both workflows after installing ComfyUI. Both use the same audio and video VAEs. Choose a high-RAM runtime with a large NVIDIA GPU if available.
+Check `download_face_fix` in cell 3. Allow **~75 GiB** of free space for Face Fix alone or **~113 GiB** with Image to Video after installing ComfyUI. Both use the same audio and video VAEs. Choose a high-RAM runtime with a large NVIDIA GPU if available.
 
 Open **Workflows → PixelAI_H3_FaceFix.json** in ComfyUI. Upload a clip **with audio** at **Load the clip to fix** and a reference photo at **Face picture**, then run the workflow. The saved copy uses Singularity Ref2VA v2 and the Linux detector path `segm/face_yolov8n.pt`. Reruns leave edits to that copy intact.
 
@@ -42,7 +51,7 @@ SageAttention 2 may take several minutes to compile. If its build or GPU test fa
 
 ## H3 Perfect Face Refine
 
-Check `download_perfect_face` in cell 3. It needs **~55 GiB** on its own. Files it shares with the other workflows (text encoder, audio VAE, Pika LoRA, SAM 3.1, VOSR2) download once. All three workflows together need ~138 GiB.
+Check `download_perfect_face` in cell 3. It needs **~55 GiB** on its own. Files it shares with the other workflows (text encoder, audio VAE, Pika LoRA, SAM 3.1, VOSR2) download once. Image to Video and both face workflows together need ~138 GiB without Steppe.
 
 Open **Workflows → H3_Perfect_Face_Refine.json**. Upload a character picture, write a prompt, then run the workflow. The first pass makes a clip with [Singularity Ref2VA v1.3](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity) and SelfLift. The second pass tracks the face with SAM 3.1, regenerates it with CodecOPSD and the FaceSwap LoRA, upscales it with VOSR2 and stitches it back. The workflow comes from [amao2001/ganloss-latent-space](https://github.com/amao2001/ganloss-latent-space/blob/main/workflow/2026-12-14%20perfect%20face%20refine/minimax_h3_r2v_perfect_face_refine.json). The saved copy points its VAE loader at `minimax_h3_sol_vae_int8_convrot.safetensors`.
 
