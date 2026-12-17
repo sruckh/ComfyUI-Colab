@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Steppe H3 Video](#steppe-h3-video), [Face Fix](#pixelai-h3-face-fix) or [Perfect Face Refine](#h3-perfect-face-refine). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked and Steppe off to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine) or the [Steppe H3 Video upscaler](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
@@ -32,10 +32,9 @@ Downloads work without an account. To use gated models or get higher Hub rate li
 
 ## Steppe H3 Video
 
-Set `steppe_h3` in cell 3 (default **Off**). Both options install [ComfyUI-Steppe 1.4.1](https://github.com/TensorForger/ComfyUI-Steppe/tree/42e290d3c7d11fe8fec4f3a74e5493027f5e7542) and download [TensorForger’s 4-step model](https://huggingface.co/TensorForger/Steppe-H3-Video) to `models/latent_upscale_models/steppe_h3_video_259M_4step.safetensors`.
+Check `download_steppe_h3` in cell 3 to install [ComfyUI-Steppe 1.4.1](https://github.com/TensorForger/ComfyUI-Steppe/tree/42e290d3c7d11fe8fec4f3a74e5493027f5e7542) and download [TensorForger’s 4-step model](https://huggingface.co/TensorForger/Steppe-H3-Video) (~496 MiB) to `models/latent_upscale_models/steppe_h3_video_259M_4step.safetensors`. This optional add-on does not download a generator or change your workflows.
 
-- **Upscaler only** (~496 MiB) leaves your workflow unchanged. In an H3 video graph, connect **Load Steppe Upscaler** and the video output of **Separate AV Latent** to **Steppe Upscale Latent**, then feed the result to **VAE Decode**. Keep audio separate. Enable **spatial** for 2× width and height. For **temporal**, use at least 22 input frames and double the output FPS in **Create Video**.
-- **Full example** (~38 GiB alone, ~20 GiB extra with Image to Video) also downloads MiniMax H3 Ref2VA, the Qwen encoder and both VAEs, reusing shared files. Open **Workflows → h3_video_steppe_upscale_spatiotemporal.json** and run the sample prompt to compare the original (384 × 544, 16 fps) with the upscaled clip (768 × 1088, 32 fps).
+To use it, connect **Load Steppe Upscaler** and the video output of **Separate AV Latent** to **Steppe Upscale Latent**, then feed the result into **VAE Decode**. Keep audio separate. Enable **spatial** for 2× width and height. For **temporal**, use at least 22 input frames and double the output FPS in **Create Video**.
 
 The weights are subject to the [MiniMax H3 Community License](https://huggingface.co/TensorForger/Steppe-H3-Video/blob/main/LICENSE).
 
