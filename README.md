@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine) or the [Steppe H3 Video upscaler](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism) or the [Steppe H3 Video upscaler](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
@@ -55,6 +55,16 @@ Check `download_perfect_face` in cell 3. It needs **~55 GiB** on its own. Files 
 Open **Workflows → H3_Perfect_Face_Refine.json**. Upload a character picture, write a prompt, then run the workflow. The first pass makes a clip with [Singularity Ref2VA v1.3](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity) and SelfLift. The second pass tracks the face with SAM 3.1, regenerates it with CodecOPSD and the FaceSwap LoRA, upscales it with VOSR2 and stitches it back. The workflow comes from [amao2001/ganloss-latent-space](https://github.com/amao2001/ganloss-latent-space/blob/main/workflow/2026-12-14%20perfect%20face%20refine/minimax_h3_r2v_perfect_face_refine.json). The saved copy points its VAE loader at `minimax_h3_sol_vae_int8_convrot.safetensors`.
 
 Cell 3 adds pinned [SelfLift](https://github.com/facok/comfyui-SelfLift) and [CodecOPSD](https://github.com/Kiteretsu77/CodecOPSD) nodes to the shared KJNodes, VideoHelperSuite, MaskVidExperiments and VOSR2 packs. CodecOPSD uses SageAttention when the build succeeds and ComfyUI's attention otherwise. [CodecOPSD's license](https://github.com/Kiteretsu77/CodecOPSD/blob/main/LICENSE) allows research use only, and SelfLift publishes no license.
+
+## MiniMax H3 GOAT Realism
+
+Check `download_goat_realism` in cell 3. It needs **~54 GiB** on its own. It uses the same Singularity Ref2VA v2 model as Face Fix, plus the NVFP4 text encoder and the VAEs from Image to Video and the 3D latent upscaler from Perfect Face Refine. Files that are already downloaded are reused. Only the [Pika Flex Ref2VA](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/loras) LoRA, the [DMD Ref2VA 8-step](https://huggingface.co/RunningHubAI/rh-minimax-h3-dmd-ref2va-8step-turbo-pruned.safetensors-lora) LoRA and the Realism LoRA are new.
+
+The [Realism V2 LoRA](https://civitai.com/models/3041489) (Base H3 file, 71 MB) can only be downloaded from Civitai after you sign in. Create an API key under [Civitai account settings](https://civitai.com/user/account), add it as a Colab secret named `CIVITAI_TOKEN` and allow notebook access. Without the key, the workflow still works, but both Realism LoRA nodes are bypassed.
+
+Open **Workflows → H3_GOAT_Realism.json**. Upload **Reference picture 1**, write the prompt, set the draft size (the final video is twice that size) and the duration, then run it. Switch on extra pictures or voice clips with **Ctrl+B**. The notes inside the workflow explain the prompt tags. The saved copy comes from [`workflows/H3_GOAT_Realism.json`](./workflows/H3_GOAT_Realism.json) and is fetched from this repo's `main` branch. It points its upscaler loader at `minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors`.
+
+Cell 3 adds the pinned [Goohai MiniMax H3 Integration](https://github.com/goohai/Goohai-MiniMax-H3_Integration) pack (GPL-3.0) for the second-pass tiled sampler, plus KJNodes and VideoHelperSuite. If SageAttention fails to build, open **H3_GOAT_Realism_no_Sage.json** instead.
 
 ## Save your work and shut down
 
