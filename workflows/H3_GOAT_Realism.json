@@ -565,7 +565,7 @@
 			],
 			"color":"#555555",
 			"widgets_values":[
-				"Minimax-h3_Singularity_ref2va_v2_int8.safetensors",
+				"Minimax-h3_Singularity_ref2va_v3_int8.safetensors",
 				"default"
 			],
 			"inputs":[
@@ -592,7 +592,7 @@
 				
 			},
 			"type":"UNETLoader",
-			"title":"Base model: Singularity V2",
+			"title":"Base model: Singularity V3",
 			"mode":0,
 			"bgcolor":"#353535",
 			"size":[
@@ -616,7 +616,7 @@
 			"order":5,
 			"widgets_values_named":{
 				"weight_dtype":"default",
-				"unet_name":"Minimax-h3_Singularity_ref2va_v2_int8.safetensors"
+				"unet_name":"Minimax-h3_Singularity_ref2va_v3_int8.safetensors"
 			}
 		},
 		{
@@ -4773,7 +4773,7 @@
 			],
 			"color":"#555555",
 			"widgets_values":[
-				"## Model files to upload\n\n- diffusion_models: **Minimax-h3_Singularity_ref2va_v2_int8.safetensors** (about 34 GB)\n- loras: **pika_h3_flex_ref2va_v1_bf16.safetensors** (first pass)\n- loras: **minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors** (second pass)\n- loras: **MMH3-Realism-V2.safetensors** (both passes, strength 0.75)\n- latent_upscale_models: **minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors**\n- text_encoders: **qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors**\n- vae: minimax_h3_video_vae_int8_convrot.safetensors, minimax_h3_audio_vae_fp32.safetensors\n\nNeeds ComfyUI 0.44.0 or newer (node: MiniMax H3 Latent Upscale With Model). If a file name differs after upload, re-pick it in its loader node.\n\nThe two speed LoRAs stay at strength 1. Do not swap the first-pass LoRA for avg_rank_55: it looked grainier on dialogue."
+				"## Model files to upload\n\n- diffusion_models: **Minimax-h3_Singularity_ref2va_v3_int8.safetensors** (about 34 GB)\n- loras: **pika_h3_flex_ref2va_v1_bf16.safetensors** (first pass)\n- loras: **minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors** (second pass)\n- loras: **MMH3-Realism-V2.safetensors** (both passes, strength 0.75)\n- latent_upscale_models: **minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors**\n- text_encoders: **qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors**\n- vae: minimax_h3_video_vae_int8_convrot.safetensors, minimax_h3_audio_vae_fp32.safetensors\n\nNeeds ComfyUI 0.44.0 or newer (node: MiniMax H3 Latent Upscale With Model). If a file name differs after upload, re-pick it in its loader node.\n\nThe two speed LoRAs stay at strength 1. Do not swap the first-pass LoRA for avg_rank_55: it looked grainier on dialogue."
 			],
 			"inputs":[
 				
@@ -4801,7 +4801,7 @@
 			},
 			"order":37,
 			"widgets_values_named":{
-				"text":"## Model files to upload\n\n- diffusion_models: **Minimax-h3_Singularity_ref2va_v2_int8.safetensors** (about 34 GB)\n- loras: **pika_h3_flex_ref2va_v1_bf16.safetensors** (first pass)\n- loras: **minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors** (second pass)\n- loras: **MMH3-Realism-V2.safetensors** (both passes, strength 0.75)\n- latent_upscale_models: **minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors**\n- text_encoders: **qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors**\n- vae: minimax_h3_video_vae_int8_convrot.safetensors, minimax_h3_audio_vae_fp32.safetensors\n\nNeeds ComfyUI 0.44.0 or newer (node: MiniMax H3 Latent Upscale With Model). If a file name differs after upload, re-pick it in its loader node.\n\nThe two speed LoRAs stay at strength 1. Do not swap the first-pass LoRA for avg_rank_55: it looked grainier on dialogue."
+				"text":"## Model files to upload\n\n- diffusion_models: **Minimax-h3_Singularity_ref2va_v3_int8.safetensors** (about 34 GB)\n- loras: **pika_h3_flex_ref2va_v1_bf16.safetensors** (first pass)\n- loras: **minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors** (second pass)\n- loras: **MMH3-Realism-V2.safetensors** (both passes, strength 0.75)\n- latent_upscale_models: **minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors**\n- text_encoders: **qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors**\n- vae: minimax_h3_video_vae_int8_convrot.safetensors, minimax_h3_audio_vae_fp32.safetensors\n\nNeeds ComfyUI 0.44.0 or newer (node: MiniMax H3 Latent Upscale With Model). If a file name differs after upload, re-pick it in its loader node.\n\nThe two speed LoRAs stay at strength 1. Do not swap the first-pass LoRA for avg_rank_55: it looked grainier on dialogue."
 			}
 		},
 		{
