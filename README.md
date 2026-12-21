@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism) or the [Steppe H3 Video upscaler](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism) or [Steppe H3 Video](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
@@ -32,9 +32,11 @@ Downloads work without an account. To use gated models or get higher Hub rate li
 
 ## Steppe H3 Video
 
-Check `download_steppe_h3` in cell 3 to install [ComfyUI-Steppe 1.4.1](https://github.com/TensorForger/ComfyUI-Steppe/tree/42e290d3c7d11fe8fec4f3a74e5493027f5e7542) and download [TensorForger’s 4-step model](https://huggingface.co/TensorForger/Steppe-H3-Video) (~496 MiB) to `models/latent_upscale_models/steppe_h3_video_259M_4step.safetensors`. This optional add-on does not download a generator or change your workflows.
+Check `download_steppe_h3` in cell 3. It needs **~38 GiB** on its own and installs [ComfyUI-Steppe 2.0.0](https://github.com/TensorForger/ComfyUI-Steppe/tree/b84be942ad26134ab5bcd61d576b9fa9a305a079). It downloads the [4-step Steppe-H3-Video model](https://huggingface.co/TensorForger/Steppe-H3-Video) (~496 MiB), [Singularity V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3) pruned INT8, the NVFP4 text encoder and the H3 VAEs. Files that are already downloaded are reused.
 
-To use it, connect **Load Steppe Upscaler** and the video output of **Separate AV Latent** to **Steppe Upscale Latent**, then feed the result into **VAE Decode**. Keep audio separate. Enable **spatial** for 2× width and height. For **temporal**, use at least 22 input frames and double the output FPS in **Create Video**.
+Open **Workflows → H3_Steppe_Video_Upscale.json**, write a prompt and run it. It saves two clips. One is the original. The other has twice the width, height and frame rate. The workflow is TensorForger’s [H3 video example](https://github.com/TensorForger/ComfyUI-Steppe/blob/b84be942ad26134ab5bcd61d576b9fa9a305a079/example_workflows/h3_video_steppe_upscale_spatiotemporal.json). The saved copy uses Singularity V3 instead of the base H3 ref2va model. To add Steppe to another H3 workflow, connect **Load Steppe Upscaler** and the video output of **Separate AV Latent** to **Steppe Upscale Latent**, then decode the result with **VAE Decode**. For **temporal**, double the output FPS in **Create Video**.
+
+Steppe 2.0’s new AyVAE image upscalers and translators are for still images and are not installed. The H3 video model is unchanged from 1.4.
 
 The weights are subject to the [MiniMax H3 Community License](https://huggingface.co/TensorForger/Steppe-H3-Video/blob/main/LICENSE).
 
@@ -72,7 +74,7 @@ Cell 3 adds the pinned [Goohai MiniMax H3 Integration](https://github.com/goohai
 2. In [My Templates](https://console.runpod.io/user/templates), choose **ComfyUI Singularity V3 - RTX 5090**, then select **one RTX 5090** with at least 80 GB host RAM. Set a stop time per deployment. The template doesn't reserve a GPU or set the stop time.
 3. Wait for `Realism V2 SHA-256 verified` and `ComfyUI ready` in the first boot's logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a browser cached a failed login, paste the URL into a private window.
 
-Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism and Steppe. Restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
+Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism and **H3_Steppe_Video_Upscale.json**. Restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
 
 <details>
 <summary>Rebuild the private template from runpod.py</summary>
