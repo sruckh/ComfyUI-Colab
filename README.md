@@ -66,6 +66,27 @@ Open **Workflows → H3_GOAT_Realism.json**. Upload **Reference picture 1**, wri
 
 Cell 3 adds the pinned [Goohai MiniMax H3 Integration](https://github.com/goohai/Goohai-MiniMax-H3_Integration) pack (GPL-3.0) for the second-pass tiled sampler, plus KJNodes and VideoHelperSuite. If SageAttention fails to build, open **H3_GOAT_Realism_no_Sage.json** instead.
 
+## Runpod: Singularity V3 on an RTX 5090
+
+1. Add `HF_TOKEN` (Hugging Face read token), `CIVITAI_TOKEN` (Civitai API key) and `COMFY_PASSWORD` (16–64 printable ASCII characters, no surrounding whitespace) to [Runpod Secrets](https://console.runpod.io/user/secrets).
+2. In [My Templates](https://console.runpod.io/user/templates), choose **ComfyUI Singularity V3 - RTX 5090**, then select **one RTX 5090** with at least 80 GB host RAM. Set a stop time per deployment. The template doesn't reserve a GPU or set the stop time.
+3. Wait for `Realism V2 SHA-256 verified` and `ComfyUI ready` in the first boot's logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a browser cached a failed login, paste the URL into a private window.
+
+Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism and Steppe. Restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
+
+<details>
+<summary>Rebuild the private template from runpod.py</summary>
+
+Use NVIDIA Pod image `runpod/pytorch:3.1.0-cu1320-torch2150-ubuntu2404`, a CUDA 13.2 or compatible newer host, 40 GB container disk and 300 GB persistent disk mounted at `/workspace`. In **HTTP Ports**, set **Port** to `8188` and **Label** to `ComfyUI`. Disable SSH and Jupyter. Map each secret above to its matching environment variable, e.g. `HF_TOKEN` = `{{ RUNPOD_SECRET_HF_TOKEN }}`. Set `CUDA_HOME=/usr/local/cuda` and `TORCH_CUDA_ARCH_LIST=12.0` for this GPU.
+
+From the repository root, run [runpod.py](./runpod.py) with `--check` to test the launcher without deploying, then with `--template` to print the fields. If you use RTK, use its `proxy` mode to avoid truncating the output.
+
+1. Paste only the JSON object after **Container Start Command:** into that field. The whole Python file exceeds Runpod's 4,000-character `dockerArgs` limit.
+2. Add `H3_CORE`, `H3_SETUP` and `H3_SERVER` as ordinary environment variables. Copy each value after its colon, **including the surrounding double quotes**. These are launcher code, not secrets.
+3. Save all four fields together. The command verifies their combined SHA-256 before running the launcher. Regenerate all four whenever the launcher changes.
+
+</details>
+
 ## Save your work and shut down
 
 Save your workflows and download the files you want from `/content/ComfyUI/output/`. **Deleting the runtime erases its local files**, including models and custom nodes.
