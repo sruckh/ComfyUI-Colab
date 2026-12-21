@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/fefebae98c4e7d3ab2f31369b815cbe8918ef0fc/'
-NOTEBOOK = '6303119717f95a8a008b4055025ca2c6888a166b903ce32fb51beceb6a89d512'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/b10a827f3d0ad96d7992da46ce7d31fb79632066/'
+NOTEBOOK = '778b20faa0280596661e9049296d0d8d4e262e89637fc166c418a404b5234051'
 GOAT = 'e9d4cf3d43221f52eb27122d8f7f1afa123eecf1bd0d01adfa24da7f490e026d'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -25,12 +25,7 @@ def cells(raw):
     models = c['models'].split('workflow_nodes = set()')[0].replace('= False #@param', '= True #@param')
     models = ''.join(line for line in models.splitlines(True) if 'minimax_h3_fl2va_pruned_int8_convrot' not in line)
     models = models.replace('response = requests.get(GOAT, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', "graph = json.loads((root / 'goat-source.json').read_bytes())")
-    nodes = """
-types = prepare_nodes()
-install_nodes(['TensorForger/ComfyUI-Steppe'], [])
-types.update({'SteppeLoadUpscaler', 'SteppeUpscaleLatent'})
-(root / 'h3-nodes.json').write_text(json.dumps(sorted(types)))
-"""
+    nodes = "\n(root / 'h3-nodes.json').write_text(json.dumps(sorted(prepare_nodes())))\n"
     return install, common + models + '\ndownload_models()', common + models + nodes
 
 
