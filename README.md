@@ -60,7 +60,7 @@ Cell 3 adds pinned [SelfLift](https://github.com/facok/comfyui-SelfLift) and [Co
 
 ## MiniMax H3 GOAT Realism
 
-Check `download_goat_realism` in cell 3. It needs **~54 GiB** on its own. It uses the same Singularity V3 INT8 model as Face Fix, plus the NVFP4 text encoder and the VAEs from Image to Video and the 3D latent upscaler from Perfect Face Refine. Files that are already downloaded are reused. Only the [Pika Flex Ref2VA](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/loras) LoRA, the [DMD Ref2VA 8-step](https://huggingface.co/RunningHubAI/rh-minimax-h3-dmd-ref2va-8step-turbo-pruned.safetensors-lora) LoRA and the Realism LoRA are new.
+Check `download_goat_realism` in cell 3. It needs **~42 GiB** on its own. It uses the same Singularity V3 pruned INT8 model as Perfect Face Refine and Steppe, which matches the pruned DMD LoRA, plus the NVFP4 text encoder and the VAEs from Image to Video and the 3D latent upscaler from Perfect Face Refine. Files that are already downloaded are reused. Only the [Pika Flex Ref2VA](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/loras) LoRA, the [DMD Ref2VA 8-step](https://huggingface.co/RunningHubAI/rh-minimax-h3-dmd-ref2va-8step-turbo-pruned.safetensors-lora) LoRA and the Realism LoRA are new.
 
 The [Realism V2 LoRA](https://civitai.com/models/3041489) (Base H3 file, 71 MB) can only be downloaded from Civitai after you sign in. Create an API key under [Civitai account settings](https://civitai.com/user/account), add it as a Colab secret named `CIVITAI_TOKEN` and allow notebook access. Without the key, the workflow still works, but both Realism LoRA nodes are bypassed.
 
