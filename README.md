@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism) or [Steppe H3 Video](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism), [GOAT Director](#pm-goat-director) or [Steppe H3 Video](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
@@ -68,13 +68,21 @@ Open **Workflows → H3_GOAT_Realism.json**. Upload **Reference picture 1**, wri
 
 Cell 3 adds the pinned [Goohai MiniMax H3 Integration](https://github.com/goohai/Goohai-MiniMax-H3_Integration) pack (GPL-3.0) for the second-pass tiled sampler, plus KJNodes and VideoHelperSuite. If SageAttention fails to build, open **H3_GOAT_Realism_no_Sage.json** instead.
 
+## PM GOAT Director
+
+Check `download_goat_director` in cell 3. It uses the same files as GOAT Realism, so with both checked nothing extra downloads (~42 GiB on its own). Its Realism V2 LoRA follows the same `CIVITAI_TOKEN` rule.
+
+Open **Workflows → PM_GOAT_Director.json**, not the unmodified copy under Templates. Write the take as segments in the storyboard panel, then make, review and approve one segment at a time; each one continues from the approved segment before it. Segments can lip-sync to an uploaded audio track. Projects are saved in `output/PM-GOAT/<name>/`. See the [Director README](https://github.com/promptmastery/ComfyUI-PM-GOAT-Director) for the panel and prompt tips.
+
+The saved copy of the pack's example workflow uses Singularity V3 pruned INT8 instead of the FL2VA/Ref2VA hybrid model and the NVFP4 text encoder instead of INT8. It also adds Realism V2 at 0.75 after the SageAttention patch. Cell 3 adds pinned [PM GOAT Director](https://github.com/promptmastery/ComfyUI-PM-GOAT-Director), [H3 Motion Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context) 0.9.3 and [MMH3 Ultimate Upscale](https://github.com/bbaudio-2025/Comfyui-MMH3-UltimateUpscale), plus KJNodes. If SageAttention fails to build, open **PM_GOAT_Director_no_Sage.json** instead.
+
 ## Runpod: Singularity V3 on an RTX 5090
 
 1. Add `HF_TOKEN` (Hugging Face read token), `CIVITAI_TOKEN` (Civitai API key) and `COMFY_PASSWORD` (16–64 printable ASCII characters, no surrounding whitespace) to [Runpod Secrets](https://console.runpod.io/user/secrets).
 2. In [My Templates](https://console.runpod.io/user/templates), choose **ComfyUI Singularity V3 - RTX 5090**, then select **one RTX 5090** with at least 80 GB host RAM. Set a stop time per deployment. The template doesn't reserve a GPU or set the stop time.
 3. Wait for `Realism V2 SHA-256 verified` and `ComfyUI ready` in the first boot's logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a browser cached a failed login, paste the URL into a private window.
 
-Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism and **H3_Steppe_Video_Upscale.json**. Restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
+Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism, GOAT Director and **H3_Steppe_Video_Upscale.json**. Restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
 
 <details>
 <summary>Rebuild the private template from runpod.py</summary>
