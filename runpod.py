@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/6e333423981e0b7ac7f22e572e3de59278d69c0d/'
-NOTEBOOK = '56bc90bc3a6dd760634667681d160186ee2990d0ee3f7e06deaead11b09ebdd1'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/f6625c0014ce7352065e42b98a687eb07978942d/'
+NOTEBOOK = '9a171f6ac230030be8b107a14275ee885ee24de1132f24fb2d80796a22ce286c'
 GOAT = 'f3b10420cd131d357f9267fa36fe9db00e795a1c19f9ab794d0103ff9ce79f96'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -206,7 +206,7 @@ if __name__ == '__main__':
         verified((here / 'workflows/H3_GOAT_Realism.json').read_bytes(), GOAT)
         for script in scripts:
             compile(script, '<cell>', 'exec')
-        assert scripts[1].count('= True #@param') == 5 and 'fl2va_pruned' not in scripts[1]
+        assert scripts[1].count('= True #@param') == 6 and 'fl2va_pruned' not in scripts[1]
         assert 'requests.get(GOAT' not in scripts[2] and 'goat-source.json' in scripts[2]
         args, env = template()
         command = json.loads(args)
