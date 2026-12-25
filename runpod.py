@@ -20,7 +20,7 @@ def verified(data, digest):
 
 def cells(raw):
     c = {x['id']: ''.join(x['source']) for x in json.loads(verified(raw, NOTEBOOK))['cells']}
-    install = c['install'].replace('/content', '/workspace').replace("latest(repo)['tag_name']", "'v0.49.0'")
+    install = c['install'].replace('/content', '/workspace')  # Latest stable ComfyUI release, as on Colab.
     common = install.split('if not root.is_dir()')[0] + "\npip = [python, '-m', 'pip', 'install', '-q']\n"
     models = c['models'].split('workflow_nodes = set()')[0].replace('= False #@param', '= True #@param')
     models = ''.join(line for line in models.splitlines(True) if 'minimax_h3_fl2va_pruned_int8_convrot' not in line)
@@ -34,8 +34,13 @@ def starter():
     dest = folder / 'H3_Singularity_Image_to_Video.json'
     if dest.exists():
         return
-    path = next((ROOT / 'comfy-venv/lib').glob('python*/site-packages/comfyui_workflow_templates_json/templates/video_minimax_h3_r2v.json'))
-    graph = json.loads(verified(path.read_bytes(), 'b210eaffb9383503324a458091426d8ae913cf7cf8e9389e1e34053c6a2219c0'))
+    path = next((ROOT / 'comfy-venv/lib').glob('python*/site-packages/comfyui_workflow_templates_json/templates/video_minimax_h3_r2v.json'), None)
+    raw = path.read_bytes() if path else b''
+    # The node ids below match this template; a newer ComfyUI release may ship a different one.
+    if hashlib.sha256(raw).hexdigest() != 'b210eaffb9383503324a458091426d8ae913cf7cf8e9389e1e34053c6a2219c0':
+        print('Skipped', dest.name, '- this ComfyUI release changed the stock Image to Video template.')
+        return
+    graph = json.loads(raw)
     n = {x['id']: x for x in graph['nodes']}
     graph['nodes'].remove(n[139])
     graph['links'] = [link for link in graph['links'] if link[0] != 282]
@@ -207,6 +212,7 @@ if __name__ == '__main__':
         for script in scripts:
             compile(script, '<cell>', 'exec')
         assert scripts[1].count('= True #@param') == 6 and 'fl2va_pruned' not in scripts[1]
+        assert "tag = latest(repo)['tag_name']" in scripts[0], 'ComfyUI must follow the latest release'
         assert 'requests.get(GOAT' not in scripts[2] and 'goat-source.json' in scripts[2]
         args, env = template()
         command = json.loads(args)
