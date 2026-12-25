@@ -37,14 +37,14 @@ def starter():
     path = next((ROOT / 'comfy-venv/lib').glob('python*/site-packages/comfyui_workflow_templates_json/templates/video_minimax_h3_r2v.json'), None)
     raw = path.read_bytes() if path else b''
     # The node ids below match this template; a newer ComfyUI release may ship a different one.
-    if hashlib.sha256(raw).hexdigest() != 'b210eaffb9383503324a458091426d8ae913cf7cf8e9389e1e34053c6a2219c0':
+    if hashlib.sha256(raw).hexdigest() != '20d2d5877aecde6a98a2055fb0b8cd2b69e27d529908cba2e80a4af4e3e2beb6':
         print('Skipped', dest.name, '- this ComfyUI release changed the stock Image to Video template.')
         return
     graph = json.loads(raw)
     n = {x['id']: x for x in graph['nodes']}
     graph['nodes'].remove(n[139])
     graph['links'] = [link for link in graph['links'] if link[0] != 282]
-    n[136]['inputs'][4]['link'] = None
+    next(i for i in n[136]['inputs'] if i.get('link') == 282)['link'] = None
     def setval(i, key, value):
         n[i]['widgets_values'][0] = n[i]['widgets_values_named'][key] = value
     for i, key, repo, name in [(127, 'unet_name', 'DataifyResearch/Minimax-h3_Singularity_V3', 'Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors'), (145, 'lora_name', 'Pika-Labs/Pika-H3-Flex-Turbo-LoRA', 'pika_h3_flex_turbo_8step_hd_ref2va.safetensors')]:
@@ -52,7 +52,6 @@ def starter():
         n[i]['properties']['models'][0].update(name=name, url=f'https://huggingface.co/{repo}/resolve/main/{name}')
     setval(144, 'value', 8)
     setval(146, 'value', True)
-    setval(132, 'value', 3.0)
     setval(137, 'image', 'example.png')
     setval(138, 'value', 'Use <Picture 1> as the visual reference. Slow camera push in, subtle natural motion and soft environmental sound.')
     setval(116, 'text', 'Upload a reference picture, then describe the motion using <Picture 1>. Duration is in seconds.')
@@ -135,7 +134,7 @@ def serve(password):
         if server.poll() is not None or gate.poll() is not None:
             raise RuntimeError('Startup failed')
         try:
-            r = requests.get(base + '/system_stats', auth=login, timeout=3)
+            r = requests.get(base + '/api/system_stats', auth=login, timeout=3)
             if r.status_code == 200:
                 break
         except requests.ConnectionError:
@@ -145,11 +144,11 @@ def serve(password):
         raise TimeoutError('ComfyUI did not become ready')
     if requests.get(base + '/', timeout=5).status_code != 401 or r.json()['devices'][0]['type'] != 'cuda':
         raise RuntimeError('Authentication or CUDA check failed')
-    info = requests.get(base + '/object_info', auth=login, timeout=45).json()
+    info = requests.get(base + '/api/object_info', auth=login, timeout=45).json()
     missing = set(json.loads((ROOT / 'h3-nodes.json').read_text())) - set(info)
     if missing:
         raise RuntimeError(f'Missing nodes: {sorted(missing)}')
-    manager = requests.get(base + '/v2/manager/version', auth=login, timeout=5)
+    manager = requests.get(base + '/api/v2/manager/version', auth=login, timeout=5)
     manager.raise_for_status()
     print('Manager', manager.text.strip(), '| ComfyUI ready: https://' + os.environ['RUNPOD_POD_ID'] + '-8188.proxy.runpod.net/open')
     while server.poll() is None and gate.poll() is None:

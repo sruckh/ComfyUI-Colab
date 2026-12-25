@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~41 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism), [GOAT Director](#pm-goat-director) or [Steppe H3 Video](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~42 GiB). You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism), [GOAT Director](#pm-goat-director) or [Steppe H3 Video](#steppe-h3-video). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
