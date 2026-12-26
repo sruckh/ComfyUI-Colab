@@ -84,10 +84,10 @@ The saved copy of the pack's example workflow uses Singularity V3 pruned INT8 in
 
    | Layout | `/workspace` | `/workspace-global` | Models live on | When the pod stops |
    | --- | --- | --- | --- | --- |
-   | Default | 300 GB volume disk, plus the 40 GB container disk | None | `/workspace` | Everything stays until you terminate the pod |
+   | Default | 300 GB volume disk, plus the 80 GB container disk | None | `/workspace` | Everything stays until you terminate the pod |
    | Global volume | 80 GB container disk | **ComfyUI-H3-cache** global volume, about 125 GB | `/workspace-global` | `/workspace` is wiped; the models stay, and the next start takes a few minutes |
 
-   For the global volume layout, attach the volume under **Storage → + Add volume**, set its mount path to `/workspace-global`, and set **Container Disk** to 80 GB. Runpod can't combine a global volume with a volume disk, so it drops the 300 GB disk. Never mount the global volume at `/workspace`: it has no file permissions, so the install fails there.
+   For the global volume layout, attach the volume under **Storage → + Add volume**, set its mount path to `/workspace-global`, and keep **Container Disk** at the template’s 80 GB. Runpod can't combine a global volume with a volume disk, so it drops the 300 GB disk. Never mount the global volume at `/workspace`: it has no file permissions, so the install fails there.
 
    The first pod downloads each model from Hugging Face once and saves it to the volume. Later pods link to those files instead of downloading them, so you can start and stop pods without using Hugging Face download quota. The volume reads at about 220 MB/s, so the first time a pod loads a model takes longer, about 1.5 minutes per 20 GB; later loads come from RAM. It also keeps SageAttention builds, about 16 MB per GPU architecture, which save about 7 minutes per boot. Global volumes grow with their contents and work in every data center. The first 100 GB are free, so about 125 GB costs roughly $2.25 a month plus request fees.
 4. Wait for `Realism V2 SHA-256 verified` and `ComfyUI ready` in the first boot's logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a browser cached a failed login, paste the URL into a private window.
@@ -97,7 +97,7 @@ Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference 
 <details>
 <summary>Rebuild the public template from runpod.py</summary>
 
-Use NVIDIA Pod image `runpod/pytorch:3.1.0-cu1320-torch2150-ubuntu2404`, a CUDA 13.2 or compatible newer host, 40 GB container disk and 300 GB persistent disk mounted at `/workspace`. In **HTTP Ports**, set **Port** to `8188` and **Label** to `ComfyUI`. Disable SSH and Jupyter. Map each secret above to its matching environment variable, e.g. `HF_TOKEN` = `{{ RUNPOD_SECRET_HF_TOKEN }}`. Set `CUDA_HOME=/usr/local/cuda` and `TORCH_CUDA_ARCH_LIST=12.0` for this GPU.
+Use NVIDIA Pod image `runpod/pytorch:3.1.0-cu1320-torch2150-ubuntu2404`, a CUDA 13.2 or compatible newer host, 80 GB container disk and 300 GB persistent disk mounted at `/workspace`. In **HTTP Ports**, set **Port** to `8188` and **Label** to `ComfyUI`. Disable SSH and Jupyter. Map each secret above to its matching environment variable, e.g. `HF_TOKEN` = `{{ RUNPOD_SECRET_HF_TOKEN }}`. Set `CUDA_HOME=/usr/local/cuda` and `TORCH_CUDA_ARCH_LIST=12.0` for this GPU.
 
 From the repository root, run [runpod.py](./runpod.py) with `--check` to test the launcher without deploying, then with `--template` to print the fields. If you use RTK, use its `proxy` mode to avoid truncating the output.
 
