@@ -52,6 +52,8 @@ def starter():
         n[i]['properties']['models'][0].update(name=name, url=f'https://huggingface.co/{repo}/resolve/main/{name}')
     setval(144, 'value', 8)
     setval(146, 'value', True)
+    setval(123, 'sampler_name', 'heun')
+    setval(162, 'value', True)  # Latent upscale.
     setval(137, 'image', 'example.png')
     setval(138, 'value', 'Use <Picture 1> as the visual reference. Slow camera push in, subtle natural motion and soft environmental sound.')
     setval(116, 'text', 'Upload a reference picture, then describe the motion using <Picture 1>. Duration is in seconds.')
