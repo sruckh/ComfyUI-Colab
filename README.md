@@ -80,14 +80,16 @@ The saved copy of the pack's example workflow uses Singularity V3 pruned INT8 in
 
 1. Add `HF_TOKEN` (Hugging Face read token), `CIVITAI_TOKEN` (Civitai API key) and `COMFY_PASSWORD` (16–64 printable ASCII characters, no surrounding whitespace) to [Runpod Secrets](https://console.runpod.io/user/secrets).
 2. In [My Templates](https://console.runpod.io/user/templates), choose **ComfyUI Singularity V3 - RTX 5090**, then select **one RTX 5090** with at least 80 GB host RAM. Set a stop time per deployment. The template doesn't reserve a GPU or set the stop time.
-3. Choose a storage layout. The full install uses about 125 GB, 122.6 GiB of it models; the rest of `/workspace` holds your outputs.
+3. Choose a storage layout. The models take 123.3 GiB.
 
-   | Layout | `/workspace` | `/workspace-global` | When the pod stops |
-   | --- | --- | --- | --- |
-   | Default | 300 GB volume disk, plus the 40 GB container disk | None | Models and outputs stay until you terminate the pod |
-   | SageAttention cache | 200 GB container disk | **ComfyUI-H3-cache** global volume | `/workspace` is wiped; the next start reinstalls in about 10 minutes |
+   | Layout | `/workspace` | `/workspace-global` | Models live on | When the pod stops |
+   | --- | --- | --- | --- | --- |
+   | Default | 300 GB volume disk, plus the 40 GB container disk | None | `/workspace` | Everything stays until you terminate the pod |
+   | Global volume | 80 GB container disk | **ComfyUI-H3-cache** global volume, about 125 GB | `/workspace-global` | `/workspace` is wiped; the models stay, and the next start takes a few minutes |
 
-   For the cache layout, attach the global volume under **Storage → + Add volume**, set its mount path to `/workspace-global`, and raise **Container Disk** to 200 GB. Runpod can't combine a global volume with a volume disk, so it drops the 300 GB disk. Never mount the global volume at `/workspace`: it has no file permissions, so the install fails there. It holds only SageAttention wheels, about 16 MB per GPU architecture. Global volumes grow with their contents and work in every data center, and the first 100 GB are free. The first pod on each GPU architecture saves its build there. Later pods with the same Python and PyTorch install that wheel instead of building it again, which saves about 7 minutes.
+   For the global volume layout, attach the volume under **Storage → + Add volume**, set its mount path to `/workspace-global`, and set **Container Disk** to 80 GB. Runpod can't combine a global volume with a volume disk, so it drops the 300 GB disk. Never mount the global volume at `/workspace`: it has no file permissions, so the install fails there.
+
+   The first pod downloads each model from Hugging Face once and saves it to the volume. Later pods link to those files instead of downloading them, so you can start and stop pods without using Hugging Face download quota. The volume reads at about 220 MB/s, so the first time a pod loads a model takes longer, about 1.5 minutes per 20 GB; later loads come from RAM. It also keeps SageAttention builds, about 16 MB per GPU architecture, which save about 7 minutes per boot. Global volumes grow with their contents and work in every data center. The first 100 GB are free, so about 125 GB costs roughly $2.25 a month plus request fees.
 4. Wait for `Realism V2 SHA-256 verified` and `ComfyUI ready` in the first boot's logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a browser cached a failed login, paste the URL into a private window.
 
 Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism, GOAT Director and **H3_Steppe_Video_Upscale.json**. With the default layout, restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
