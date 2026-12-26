@@ -80,13 +80,20 @@ The saved copy of the pack's example workflow uses Singularity V3 pruned INT8 in
 
 1. Add `HF_TOKEN` (Hugging Face read token), `CIVITAI_TOKEN` (Civitai API key) and `COMFY_PASSWORD` (16–64 printable ASCII characters, no surrounding whitespace) to [Runpod Secrets](https://console.runpod.io/user/secrets).
 2. In [My Templates](https://console.runpod.io/user/templates), choose **ComfyUI Singularity V3 - RTX 5090**, then select **one RTX 5090** with at least 80 GB host RAM. Set a stop time per deployment. The template doesn't reserve a GPU or set the stop time.
-3. Optional: under **Storage → + Add volume**, attach the **ComfyUI-H3-cache** global volume and set its mount path to `/workspace-global`. Runpod drops the volume disk when a global volume is attached, so also raise **Container Disk** to 200 GB; ComfyUI and the models then live there, so stopping the pod wipes them and the next start reinstalls them. The first pod saves its SageAttention build there, and later pods on the same Python, PyTorch and GPU architecture install it instead of building it again, which saves about 8 minutes.
+3. Choose a storage layout. The full install uses about 125 GB, 122.6 GiB of it models; the rest of `/workspace` holds your outputs.
+
+   | Layout | `/workspace` | `/workspace-global` | When the pod stops |
+   | --- | --- | --- | --- |
+   | Default | 300 GB volume disk, plus the 40 GB container disk | None | Models and outputs stay until you terminate the pod |
+   | SageAttention cache | 200 GB container disk | **ComfyUI-H3-cache** global volume | `/workspace` is wiped; the next start reinstalls in about 10 minutes |
+
+   For the cache layout, attach the global volume under **Storage → + Add volume**, set its mount path to `/workspace-global`, and raise **Container Disk** to 200 GB. Runpod can't combine a global volume with a volume disk, so it drops the 300 GB disk. Never mount the global volume at `/workspace`: it has no file permissions, so the install fails there. It holds only SageAttention wheels, about 16 MB per GPU architecture. Global volumes grow with their contents and work in every data center, and the first 100 GB are free. The first pod on each GPU architecture saves its build there. Later pods with the same Python and PyTorch install that wheel instead of building it again, which saves about 7 minutes.
 4. Wait for `Realism V2 SHA-256 verified` and `ComfyUI ready` in the first boot's logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a browser cached a failed login, paste the URL into a private window.
 
-Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism, GOAT Director and **H3_Steppe_Video_Upscale.json**. Restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
+Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference picture. The stock Image to Video template requests the omitted base H3 model. This install includes both Singularity V3 variants, Face Fix, Perfect Face Refine, GOAT Realism, GOAT Director and **H3_Steppe_Video_Upscale.json**. With the default layout, restarting reuses `/workspace`. Stopped storage still bills. Terminating the pod deletes it, including `/workspace/ComfyUI/output/`.
 
 <details>
-<summary>Rebuild the private template from runpod.py</summary>
+<summary>Rebuild the public template from runpod.py</summary>
 
 Use NVIDIA Pod image `runpod/pytorch:3.1.0-cu1320-torch2150-ubuntu2404`, a CUDA 13.2 or compatible newer host, 40 GB container disk and 300 GB persistent disk mounted at `/workspace`. In **HTTP Ports**, set **Port** to `8188` and **Label** to `ComfyUI`. Disable SSH and Jupyter. Map each secret above to its matching environment variable, e.g. `HF_TOKEN` = `{{ RUNPOD_SECRET_HF_TOKEN }}`. Set `CUDA_HOME=/usr/local/cuda` and `TORCH_CUDA_ARCH_LIST=12.0` for this GPU.
 
