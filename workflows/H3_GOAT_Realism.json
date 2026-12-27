@@ -1,5 +1,5 @@
 {
-	"last_link_id":95,
+	"last_link_id":97,
 	"nodes":[
 		{
 			"outputs":[
@@ -1883,7 +1883,8 @@
 					"name":"ref_videos.ref_video_0",
 					"label":"ref_videos.ref_video_0",
 					"type":"IMAGE",
-					"localized_name":"ref_video_0"
+					"localized_name":"ref_video_0",
+					"link":97
 				},
 				{
 					"shape":7,
@@ -4736,7 +4737,7 @@
 			],
 			"color":"#555555",
 			"widgets_values":[
-				"## MiniMax H3 two-stage 1080p + VOICE REFERENCE + REALISM V2\n\n**What it does:** upload reference pictures (characters, place) and up to three short voice clips. The video is generated from your PROMPT with each character speaking in the voice you gave her, in 1080p (or 2K), with the Realism V2 LoRA on both passes for real, unretouched skin. The sound (voices, ambience) is generated together with the picture.\n\n**Colour code (read this first)**\n- **GREEN nodes = you fill these in:** reference pictures, PROMPT, Draft width, Draft height, Seed, DURATION and the voice references.\n- **PURPLE nodes = switched off.** Select one and press **Ctrl+B** to switch it on.\n- **GREY nodes = leave them alone** (models, samplers, wires). Small dark boxes are Set / Get nodes: same name = same wire.\n\n**How to use**\n1. Upload **Reference picture 1** (required). Write the **PROMPT**. Set **Draft width / height** (see the RESOLUTION GUIDE note: final video is 2x the draft).\n2. Type the **DURATION** in seconds (max 15).\n3. Upload a voice clip in **VOICE REFERENCE 1** (5-15 s of clean speech, one person). For a second or third speaker, switch on VOICE REFERENCE 2 / 3 with Ctrl+B and upload their clips.\n4. Press **Run**. Result: *SAVE VIDEO* node (folder `H3_voice_realism`).\n\n**Reference pictures: 6 slots.** Only picture 1 is ON. In the prompt, picture N is written `<Picture N>`, numbered in slot order (Picture 1 = slot 1). Leave unused slots bypassed.\n\n**Voice references: 3 slots.** In the prompt, voice N is written `<Audio N>`, numbered in slot order. Tie each voice to one speaker, e.g. `<Audio 1> is the voice-timbre reference for <Subject 1> (S1).` and say it again at her line: `<Subject 1> (S1) says, in her own voice from <Audio 1>: <d>[English] ...</d>`. A speaker without a voice clip can still talk: describe the voice in words (a man's deep, warm voice...).\n\n**Dialogue between people: do NOT put timestamps on the lines.** Write the shots in order and say who speaks in each: `[Shot 2] The blonde speaks. Cut to the blonde's face...`. Timestamps make the cuts drift and lines land on the wrong person. See Example prompt 1.\n\n**Realism V2 LoRA** (MMH3-Realism-V2) runs at **0.75** on both passes, after the speed LoRAs. Lower it (0.5) for a softer look, set 0 to switch it off.\n\n**Second pass steps:** in *Keep only the last step*, step = 7 means 1 refine step; 6 means 2 refine steps (slightly slower, sometimes cleaner).\n\n**Cloud edition (RunningHub):** core nodes only. Pass 2 uses the core *Block-sparse attention* and the **tiled sampler** (2 tiles) to keep VRAM low. Run it at **1080p** (Draft 960 x 544 or 544 x 960), clips up to 15 s. 2K is not recommended on the cloud: the earlier edition ran out of memory in pass 2 at 2K."
+				"## MiniMax H3 two-stage 1080p + VOICE REFERENCE + REALISM V2\n\n**What it does:** upload reference pictures (characters, place) and up to three short voice clips. The video is generated from your PROMPT with each character speaking in the voice you gave her, in 1080p (or 2K), with the Realism V2 LoRA on both passes for real, unretouched skin. The sound (voices, ambience) is generated together with the picture.\n\n**Colour code (read this first)**\n- **GREEN nodes = you fill these in:** reference pictures, PROMPT, Draft width, Draft height, Seed, DURATION and the voice references.\n- **PURPLE nodes = switched off.** Select one and press **Ctrl+B** to switch it on.\n- **GREY nodes = leave them alone** (models, samplers, wires). Small dark boxes are Set / Get nodes: same name = same wire.\n\n**How to use**\n1. Upload **Reference picture 1** (required). Write the **PROMPT**. Set **Draft width / height** (see the RESOLUTION GUIDE note: final video is 2x the draft).\n2. Type the **DURATION** in seconds (max 15).\n3. Upload a voice clip in **VOICE REFERENCE 1** (5-15 s of clean speech, one person). For a second or third speaker, switch on VOICE REFERENCE 2 / 3 with Ctrl+B and upload their clips.\n4. Press **Run**. Result: *SAVE VIDEO* node (folder `H3_voice_realism`).\n\n**Reference pictures: 6 slots.** Only picture 1 is ON. In the prompt, picture N is written `<Picture N>`, numbered in slot order (Picture 1 = slot 1). Leave unused slots bypassed.\n\n**Voice references: 3 slots.** In the prompt, voice N is written `<Audio N>`, numbered in slot order. Tie each voice to one speaker, e.g. `<Audio 1> is the voice-timbre reference for <Subject 1> (S1).` and say it again at her line: `<Subject 1> (S1) says, in her own voice from <Audio 1>: <d>[English] ...</d>`. A speaker without a voice clip can still talk: describe the voice in words (a man's deep, warm voice...).\n\n**Video reference: 1 slot, OFF.** Switch on **VIDEO REFERENCE 1** with Ctrl+B and upload a 2-15 s clip (motion, camera move or style to follow). In the prompt it is `<Video 1>`. It is read at 24 fps and cut to the DURATION. Its sound is not used, so the voice tags stay `<Audio 1>`-`<Audio 3>`.\n\n**Dialogue between people: do NOT put timestamps on the lines.** Write the shots in order and say who speaks in each: `[Shot 2] The blonde speaks. Cut to the blonde's face...`. Timestamps make the cuts drift and lines land on the wrong person. See Example prompt 1.\n\n**Realism V2 LoRA** (MMH3-Realism-V2) runs at **0.75** on both passes, after the speed LoRAs. Lower it (0.5) for a softer look, set 0 to switch it off.\n\n**Second pass steps:** in *Keep only the last step*, step = 7 means 1 refine step; 6 means 2 refine steps (slightly slower, sometimes cleaner).\n\n**Cloud edition (RunningHub):** core nodes only. Pass 2 uses the core *Block-sparse attention* and the **tiled sampler** (2 tiles) to keep VRAM low. Run it at **1080p** (Draft 960 x 544 or 544 x 960), clips up to 15 s. 2K is not recommended on the cloud: the earlier edition ran out of memory in pass 2 at 2K."
 			],
 			"inputs":[
 				
@@ -4764,7 +4765,7 @@
 			},
 			"order":36,
 			"widgets_values_named":{
-				"text":"## MiniMax H3 two-stage 1080p + VOICE REFERENCE + REALISM V2\n\n**What it does:** upload reference pictures (characters, place) and up to three short voice clips. The video is generated from your PROMPT with each character speaking in the voice you gave her, in 1080p (or 2K), with the Realism V2 LoRA on both passes for real, unretouched skin. The sound (voices, ambience) is generated together with the picture.\n\n**Colour code (read this first)**\n- **GREEN nodes = you fill these in:** reference pictures, PROMPT, Draft width, Draft height, Seed, DURATION and the voice references.\n- **PURPLE nodes = switched off.** Select one and press **Ctrl+B** to switch it on.\n- **GREY nodes = leave them alone** (models, samplers, wires). Small dark boxes are Set / Get nodes: same name = same wire.\n\n**How to use**\n1. Upload **Reference picture 1** (required). Write the **PROMPT**. Set **Draft width / height** (see the RESOLUTION GUIDE note: final video is 2x the draft).\n2. Type the **DURATION** in seconds (max 15).\n3. Upload a voice clip in **VOICE REFERENCE 1** (5-15 s of clean speech, one person). For a second or third speaker, switch on VOICE REFERENCE 2 / 3 with Ctrl+B and upload their clips.\n4. Press **Run**. Result: *SAVE VIDEO* node (folder `H3_voice_realism`).\n\n**Reference pictures: 6 slots.** Only picture 1 is ON. In the prompt, picture N is written `<Picture N>`, numbered in slot order (Picture 1 = slot 1). Leave unused slots bypassed.\n\n**Voice references: 3 slots.** In the prompt, voice N is written `<Audio N>`, numbered in slot order. Tie each voice to one speaker, e.g. `<Audio 1> is the voice-timbre reference for <Subject 1> (S1).` and say it again at her line: `<Subject 1> (S1) says, in her own voice from <Audio 1>: <d>[English] ...</d>`. A speaker without a voice clip can still talk: describe the voice in words (a man's deep, warm voice...).\n\n**Dialogue between people: do NOT put timestamps on the lines.** Write the shots in order and say who speaks in each: `[Shot 2] The blonde speaks. Cut to the blonde's face...`. Timestamps make the cuts drift and lines land on the wrong person. See Example prompt 1.\n\n**Realism V2 LoRA** (MMH3-Realism-V2) runs at **0.75** on both passes, after the speed LoRAs. Lower it (0.5) for a softer look, set 0 to switch it off.\n\n**Second pass steps:** in *Keep only the last step*, step = 7 means 1 refine step; 6 means 2 refine steps (slightly slower, sometimes cleaner).\n\n**Cloud edition (RunningHub):** core nodes only. Pass 2 uses the core *Block-sparse attention* and the **tiled sampler** (2 tiles) to keep VRAM low. Run it at **1080p** (Draft 960 x 544 or 544 x 960), clips up to 15 s. 2K is not recommended on the cloud: the earlier edition ran out of memory in pass 2 at 2K."
+				"text":"## MiniMax H3 two-stage 1080p + VOICE REFERENCE + REALISM V2\n\n**What it does:** upload reference pictures (characters, place) and up to three short voice clips. The video is generated from your PROMPT with each character speaking in the voice you gave her, in 1080p (or 2K), with the Realism V2 LoRA on both passes for real, unretouched skin. The sound (voices, ambience) is generated together with the picture.\n\n**Colour code (read this first)**\n- **GREEN nodes = you fill these in:** reference pictures, PROMPT, Draft width, Draft height, Seed, DURATION and the voice references.\n- **PURPLE nodes = switched off.** Select one and press **Ctrl+B** to switch it on.\n- **GREY nodes = leave them alone** (models, samplers, wires). Small dark boxes are Set / Get nodes: same name = same wire.\n\n**How to use**\n1. Upload **Reference picture 1** (required). Write the **PROMPT**. Set **Draft width / height** (see the RESOLUTION GUIDE note: final video is 2x the draft).\n2. Type the **DURATION** in seconds (max 15).\n3. Upload a voice clip in **VOICE REFERENCE 1** (5-15 s of clean speech, one person). For a second or third speaker, switch on VOICE REFERENCE 2 / 3 with Ctrl+B and upload their clips.\n4. Press **Run**. Result: *SAVE VIDEO* node (folder `H3_voice_realism`).\n\n**Reference pictures: 6 slots.** Only picture 1 is ON. In the prompt, picture N is written `<Picture N>`, numbered in slot order (Picture 1 = slot 1). Leave unused slots bypassed.\n\n**Voice references: 3 slots.** In the prompt, voice N is written `<Audio N>`, numbered in slot order. Tie each voice to one speaker, e.g. `<Audio 1> is the voice-timbre reference for <Subject 1> (S1).` and say it again at her line: `<Subject 1> (S1) says, in her own voice from <Audio 1>: <d>[English] ...</d>`. A speaker without a voice clip can still talk: describe the voice in words (a man's deep, warm voice...).\n\n**Video reference: 1 slot, OFF.** Switch on **VIDEO REFERENCE 1** with Ctrl+B and upload a 2-15 s clip (motion, camera move or style to follow). In the prompt it is `<Video 1>`. It is read at 24 fps and cut to the DURATION. Its sound is not used, so the voice tags stay `<Audio 1>`-`<Audio 3>`.\n\n**Dialogue between people: do NOT put timestamps on the lines.** Write the shots in order and say who speaks in each: `[Shot 2] The blonde speaks. Cut to the blonde's face...`. Timestamps make the cuts drift and lines land on the wrong person. See Example prompt 1.\n\n**Realism V2 LoRA** (MMH3-Realism-V2) runs at **0.75** on both passes, after the speed LoRAs. Lower it (0.5) for a softer look, set 0 to switch it off.\n\n**Second pass steps:** in *Keep only the last step*, step = 7 means 1 refine step; 6 means 2 refine steps (slightly slower, sometimes cleaner).\n\n**Cloud edition (RunningHub):** core nodes only. Pass 2 uses the core *Block-sparse attention* and the **tiled sampler** (2 tiles) to keep VRAM low. Run it at **1080p** (Draft 960 x 544 or 544 x 960), clips up to 15 s. 2K is not recommended on the cloud: the earlier edition ran out of memory in pass 2 at 2K."
 			}
 		},
 		{
@@ -6536,6 +6537,187 @@
 			"widgets_values_named":{
 				"Constant":"vae_audio"
 			}
+		},
+		{
+			"outputs":[
+				{
+					"name":"IMAGE",
+					"links":[
+						96
+					],
+					"label":"IMAGE",
+					"type":"IMAGE",
+					"localized_name":"IMAGE"
+				},
+				{
+					"name":"frame_count",
+					"label":"frame_count",
+					"type":"INT",
+					"localized_name":"frame_count"
+				},
+				{
+					"name":"audio",
+					"label":"audio",
+					"type":"AUDIO",
+					"localized_name":"audio"
+				},
+				{
+					"name":"video_info",
+					"label":"video_info",
+					"type":"VHS_VIDEOINFO",
+					"localized_name":"video_info"
+				}
+			],
+			"color":"#2f8f4e",
+			"widgets_values":{
+				"video":"reference_video.mp4",
+				"force_rate":24,
+				"custom_width":0,
+				"custom_height":0,
+				"frame_load_cap":360,
+				"skip_first_frames":0,
+				"select_every_nth":1,
+				"format":"AnimateDiff",
+				"videopreview":{
+					"hidden":false,
+					"paused":false,
+					"params":{
+						
+					}
+				}
+			},
+			"inputs":[
+				{
+					"shape":7,
+					"name":"meta_batch",
+					"label":"meta_batch",
+					"type":"VHS_BatchManager",
+					"localized_name":"meta_batch"
+				},
+				{
+					"shape":7,
+					"name":"vae",
+					"label":"vae",
+					"type":"VAE",
+					"localized_name":"vae"
+				}
+			],
+			"flags":{
+				
+			},
+			"type":"VHS_LoadVideo",
+			"title":"VIDEO REFERENCE 1  = <Video 1>  (OFF: select it + press Ctrl+B to use)",
+			"mode":4,
+			"bgcolor":"#1d5a32",
+			"size":[
+				518.9,
+				520
+			],
+			"pos":[
+				2383,
+				1060
+			],
+			"id":322,
+			"properties":{
+				"cnr_id":"comfyui-videohelpersuite",
+				"Node name for S&R":"VHS_LoadVideo"
+			},
+			"order":108
+		},
+		{
+			"outputs":[
+				{
+					"name":"*",
+					"label":"*",
+					"type":"*"
+				}
+			],
+			"color":"#444444",
+			"widgets_values":[
+				"ref_video"
+			],
+			"inputs":[
+				{
+					"name":"IMAGE",
+					"link":96,
+					"label":"IMAGE",
+					"type":"IMAGE"
+				}
+			],
+			"flags":{
+				"collapsed":true
+			},
+			"type":"SetNode",
+			"title":"Set_ref_video",
+			"mode":0,
+			"bgcolor":"#2b2b2b",
+			"size":[
+				225,
+				34
+			],
+			"pos":[
+				2953,
+				1060
+			],
+			"id":323,
+			"properties":{
+				"previousName":"ref_video",
+				"widget_ue_connectable":{
+					
+				},
+				"aux_id":"kijai/ComfyUI-KJNodes",
+				"Node name for S&R":"SetNode"
+			},
+			"order":109,
+			"widgets_values_named":{
+				"Constant":"ref_video"
+			}
+		},
+		{
+			"outputs":[
+				{
+					"name":"IMAGE",
+					"links":[
+						97
+					],
+					"label":"IMAGE",
+					"type":"IMAGE"
+				}
+			],
+			"color":"#2a363b",
+			"widgets_values":[
+				"ref_video"
+			],
+			"inputs":[
+				
+			],
+			"flags":{
+				"collapsed":true
+			},
+			"type":"GetNode",
+			"title":"Get_ref_video",
+			"mode":0,
+			"bgcolor":"#3f5159",
+			"size":[
+				225,
+				34
+			],
+			"pos":[
+				720,
+				2030
+			],
+			"id":324,
+			"properties":{
+				"widget_ue_connectable":{
+					
+				},
+				"aux_id":"kijai/ComfyUI-KJNodes",
+				"Node name for S&R":"GetNode"
+			},
+			"order":0,
+			"widgets_values_named":{
+				"Constant":"ref_video"
+			}
 		}
 	],
 	"extra":{
@@ -6582,12 +6764,12 @@
 				
 			},
 			"id":2,
-			"title":"2  DURATION + VOICE REFERENCES (<Audio 1>-<Audio 3>)",
+			"title":"2  DURATION + VOICE (<Audio 1>-<Audio 3>) + VIDEO (<Video 1>) REFERENCES",
 			"bounding":[
 				2343,
 				0,
 				1015,
-				1270
+				1640
 			]
 		},
 		{
@@ -7323,6 +7505,22 @@
 			236,
 			20,
 			"IMAGE"
+		],
+		[
+			96,
+			322,
+			0,
+			323,
+			0,
+			"IMAGE"
+		],
+		[
+			97,
+			324,
+			0,
+			236,
+			6,
+			"IMAGE"
 		]
 	],
 	"id":"5f510d05-ded2-4b6a-b0db-b867704b806f",
@@ -7330,6 +7528,6 @@
 		
 	},
 	"version":0.4,
-	"last_node_id":321,
+	"last_node_id":324,
 	"revision":0
 }
