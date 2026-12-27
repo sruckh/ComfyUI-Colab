@@ -32,11 +32,11 @@ Downloads work without an account. To use gated models or get higher Hub rate li
 
 ## Steppe H3 Video
 
-Check `download_steppe_h3` in cell 3. It needs **~38 GiB** on its own and installs [ComfyUI-Steppe 2.0.0](https://github.com/TensorForger/ComfyUI-Steppe/tree/b84be942ad26134ab5bcd61d576b9fa9a305a079). It downloads the [4-step Steppe-H3-Video model](https://huggingface.co/TensorForger/Steppe-H3-Video) (~496 MiB), [Singularity V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3) pruned INT8, the NVFP4 text encoder and the H3 VAEs. Files that are already downloaded are reused.
+Check `download_steppe_h3` in cell 3. It needs **~38 GiB** on its own and installs [ComfyUI-Steppe 2.1.0](https://github.com/TensorForger/ComfyUI-Steppe/tree/cc222d13a104fa80c2729422766076dccc12e586). It downloads the [4-step Steppe-H3-Video model](https://huggingface.co/TensorForger/Steppe-H3-Video) (~496 MiB), [Singularity V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3) pruned INT8, the NVFP4 text encoder and the H3 VAEs. Files that are already downloaded are reused.
 
-Open **Workflows → H3_Steppe_Video_Upscale.json**, write a prompt and run it. It saves two clips. One is the original. The other has twice the width, height and frame rate. The workflow is TensorForger’s [H3 video example](https://github.com/TensorForger/ComfyUI-Steppe/blob/b84be942ad26134ab5bcd61d576b9fa9a305a079/example_workflows/h3_video_steppe_upscale_spatiotemporal.json). The saved copy uses Singularity V3 instead of the base H3 ref2va model. To add Steppe to another H3 workflow, connect **Load Steppe Upscaler** and the video output of **Separate AV Latent** to **Steppe Upscale Latent**, then decode the result with **VAE Decode**. For **temporal**, double the output FPS in **Create Video**.
+Open **Workflows → H3_Steppe_Video_Upscale.json**, write a prompt and run it. It saves two clips. One is the original. The other has twice the width, height and frame rate. The workflow is TensorForger’s [H3 video example](https://github.com/TensorForger/ComfyUI-Steppe/blob/cc222d13a104fa80c2729422766076dccc12e586/example_workflows/h3_video_steppe_upscale_spatiotemporal.json). The saved copy uses Singularity V3 instead of the base H3 ref2va model. To add Steppe to another H3 workflow, connect **Load Steppe Upscaler** and the video output of **Separate AV Latent** to **Steppe Upscale Latent**, then decode the result with **VAE Decode**. For **temporal**, double the output FPS in **Create Video**.
 
-Steppe 2.0’s new AyVAE image upscalers and translators are for still images and are not installed. The H3 video model is unchanged from 1.4.
+Steppe 2.0’s AyVAE image upscalers and translators, and 2.1’s recursive AyVAE models, are for still images and are not installed. The H3 video model is unchanged from 1.4.
 
 The weights are subject to the [MiniMax H3 Community License](https://huggingface.co/TensorForger/Steppe-H3-Video/blob/main/LICENSE).
 
