@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/089c9fff2087f32c89031998d242788d3e4526da/'
-NOTEBOOK = 'f40e480982fbadc8e25414d75ac118bf7813880937dcebaaf31fc04e52ca34f4'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/d49dba716191985c656c1ee969a39a4bde7518ff/'
+NOTEBOOK = '933a260d98b66d568405a53a7727b3bebdf12348813334fe79e30913c8b152a9'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -69,13 +69,14 @@ def fetch(url, token=None):
     return r.content
 
 
-STEPPE = 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02'
+WORKFLOWS = {'H3_Singularity_Image_to_Video-STEPPE.json': 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02',
+             'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea'}
 
 
 def setup(hf, civitai):
     install, download, nodes = cells(fetch(BASE + 'ComfyUI-Colab.ipynb'))
     (ROOT / 'goat-source.json').write_bytes(verified(fetch(BASE + 'workflows/H3_GOAT_Realism.json'), GOAT))
-    steppe = verified(fetch(BASE + 'workflows/H3_Singularity_Image_to_Video-STEPPE.json'), STEPPE)
+    extra = {name: verified(fetch(BASE + 'workflows/' + name), digest) for name, digest in WORKFLOWS.items()}
     archive = fetch('https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz')
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         (ROOT / 'caddy').write_bytes(verified(tar.extractfile('caddy').read(), CADDY))
@@ -95,7 +96,8 @@ def setup(hf, civitai):
         if job.wait():
             raise RuntimeError('Model download failed; see preceding log')
     starter()
-    (APP / 'user/default/workflows/H3_Singularity_Image_to_Video-STEPPE.json').write_bytes(steppe)
+    for name, data in extra.items():
+        (APP / 'user/default/workflows' / name).write_bytes(data)
 
 
 GATE = '''{
@@ -215,10 +217,11 @@ if __name__ == '__main__':
         here = Path(__file__).resolve().parent
         scripts = cells((here / 'ComfyUI-Colab.ipynb').read_bytes())
         verified((here / 'workflows/H3_GOAT_Realism.json').read_bytes(), GOAT)
-        verified((here / 'workflows/H3_Singularity_Image_to_Video-STEPPE.json').read_bytes(), STEPPE)
+        for name, digest in WORKFLOWS.items():
+            verified((here / 'workflows' / name).read_bytes(), digest)
         for script in scripts:
             compile(script, '<cell>', 'exec')
-        assert scripts[1].count('= True #@param') == 6 and 'fl2va_pruned' not in scripts[1]
+        assert scripts[1].count('= True #@param') == 7 and 'fl2va_pruned' not in scripts[1]
         assert "tag = latest(repo)['tag_name']" in scripts[0], 'ComfyUI must follow the latest release'
         assert 'requests.get(GOAT' not in scripts[2] and 'goat-source.json' in scripts[2]
         args, env = template()
