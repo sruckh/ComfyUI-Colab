@@ -1,8 +1,8 @@
 {
   "id": "35ed7f9f-a178-4d85-a33d-04914470b7f7",
   "revision": 0,
-  "last_node_id": 170,
-  "last_link_id": 324,
+  "last_node_id": 167,
+  "last_link_id": 320,
   "nodes": [
     {
       "id": 92,
@@ -37,13 +37,13 @@
         }
       ],
       "widgets_values": [
-        "video/MiniMax_H3",
+        "video/MiniMax_H3_Steppe",
         "auto",
         "auto",
         "auto"
       ],
       "widgets_values_named": {
-        "filename_prefix": "video/MiniMax_H3",
+        "filename_prefix": "video/MiniMax_H3_Steppe",
         "format": "auto",
         "format.codec": "auto",
         "codec": "auto"
@@ -75,16 +75,14 @@
           "name": "width",
           "type": "INT",
           "links": [
-            276,
-            309
+            276
           ]
         },
         {
           "name": "height",
           "type": "INT",
           "links": [
-            277,
-            312
+            277
           ]
         }
       ],
@@ -148,10 +146,10 @@
       "outputs": [],
       "title": "Note: Model Links",
       "widgets_values": [
-        "Singularity V3 pruned INT8 with Pika Flex Turbo Ref2VA at 8 steps. Disable the LoRA switch for 20 steps. Steppe then doubles width, height and frame rate and saves a second clip at 48 fps. Latent upscale is off here; turning it on as well needs far more VRAM."
+        "Singularity V3 pruned INT8 with Pika Flex Turbo Ref2VA at 8 steps. Disable the LoRA switch for 20 steps. Steppe Upscale Latent then doubles width, height and frame rate (48 fps). Turn temporal off and set Create Video to 24 fps to double only the size."
       ],
       "widgets_values_named": {
-        "text": "Singularity V3 pruned INT8 with Pika Flex Turbo Ref2VA at 8 steps. Disable the LoRA switch for 20 steps. Steppe then doubles width, height and frame rate and saves a second clip at 48 fps. Latent upscale is off here; turning it on as well needs far more VRAM."
+        "text": "Singularity V3 pruned INT8 with Pika Flex Turbo Ref2VA at 8 steps. Disable the LoRA switch for 20 steps. Steppe Upscale Latent then doubles width, height and frame rate (48 fps). Turn temporal off and set Create Video to 24 fps to double only the size."
       },
       "color": "#222",
       "bgcolor": "#000"
@@ -189,8 +187,7 @@
           "type": "VAE",
           "links": [
             251,
-            273,
-            321
+            273
           ]
         }
       ],
@@ -283,8 +280,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            259,
-            323
+            259
           ]
         }
       ]
@@ -314,7 +310,7 @@
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 280
+          "link": 320
         },
         {
           "name": "vae",
@@ -357,8 +353,7 @@
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
-            255,
-            304
+            255
           ]
         }
       ],
@@ -408,8 +403,7 @@
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
-            256,
-            301
+            256
           ]
         }
       ],
@@ -476,8 +470,7 @@
           "type": "LATENT",
           "links": [
             281,
-            299,
-            306
+            317
           ]
         },
         {
@@ -523,8 +516,7 @@
           "name": "GUIDER",
           "type": "GUIDER",
           "links": [
-            254,
-            303
+            254
           ]
         }
       ]
@@ -647,8 +639,7 @@
           "name": "NOISE",
           "type": "NOISE",
           "links": [
-            253,
-            302
+            253
           ]
         }
       ],
@@ -703,14 +694,14 @@
         }
       ],
       "widgets_values": [
-        24,
+        48,
         8,
         "sRGB",
         "auto",
         "none"
       ],
       "widgets_values_named": {
-        "fps": 24,
+        "fps": 48,
         "bit_depth": 8,
         "color_space": "sRGB",
         "chroma_subsampling": "auto",
@@ -1172,8 +1163,7 @@
           "name": "output",
           "type": "INT",
           "links": [
-            289,
-            300
+            289
           ]
         }
       ],
@@ -1394,83 +1384,6 @@
       "bgcolor": "#533"
     },
     {
-      "id": 162,
-      "type": "PrimitiveBoolean",
-      "pos": [
-        90,
-        6300
-      ],
-      "size": [
-        340,
-        90
-      ],
-      "flags": {},
-      "order": 17,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "PrimitiveBoolean",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "BOOLEAN",
-          "type": "BOOLEAN",
-          "links": [
-            308
-          ]
-        }
-      ],
-      "title": "Boolean (enable latent upscale)",
-      "widgets_values": [
-        false
-      ],
-      "widgets_values_named": {
-        "value": false
-      },
-      "color": "#322",
-      "bgcolor": "#533"
-    },
-    {
-      "id": 153,
-      "type": "PrimitiveFloat",
-      "pos": [
-        90,
-        6450
-      ],
-      "size": [
-        340,
-        90
-      ],
-      "flags": {},
-      "order": 18,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "PrimitiveFloat",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": [
-            310,
-            313
-          ]
-        }
-      ],
-      "title": "Float (upscale factor)",
-      "widgets_values": [
-        1.5
-      ],
-      "widgets_values_named": {
-        "value": 1.5
-      }
-    },
-    {
       "id": 151,
       "type": "MiniMaxH3ContextWindows",
       "pos": [
@@ -1586,522 +1499,57 @@
       }
     },
     {
-      "id": 154,
-      "type": "ComfyMathExpression",
-      "pos": [
-        540,
-        6200
-      ],
-      "size": [
-        420,
-        190
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 23,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "ComfyMathExpression",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [
-        {
-          "name": "values",
-          "type": "COMFY_AUTOGROW_V3",
-          "link": null
-        },
-        {
-          "label": "a",
-          "name": "values.a",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": 309
-        },
-        {
-          "label": "b",
-          "name": "values.b",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": 310
-        },
-        {
-          "label": "c",
-          "name": "values.c",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": null
-        },
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            311
-          ]
-        },
-        {
-          "name": "BOOL",
-          "type": "BOOLEAN",
-          "links": null
-        }
-      ],
-      "widgets_values": [
-        "max(32, round(a * min(2, max(1, b)) / 32) * 32)"
-      ],
-      "widgets_values_named": {
-        "expression": "max(32, round(a * min(2, max(1, b)) / 32) * 32)"
-      }
-    },
-    {
-      "id": 155,
-      "type": "ComfyMathExpression",
-      "pos": [
-        1010,
-        6200
-      ],
-      "size": [
-        420,
-        190
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 24,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "ComfyMathExpression",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [
-        {
-          "name": "values",
-          "type": "COMFY_AUTOGROW_V3",
-          "link": null
-        },
-        {
-          "label": "a",
-          "name": "values.a",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": 312
-        },
-        {
-          "label": "b",
-          "name": "values.b",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": 313
-        },
-        {
-          "label": "c",
-          "name": "values.c",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": null
-        },
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            314
-          ]
-        },
-        {
-          "name": "BOOL",
-          "type": "BOOLEAN",
-          "links": null
-        }
-      ],
-      "widgets_values": [
-        "max(32, round(a * min(2, max(1, b)) / 32) * 32)"
-      ],
-      "widgets_values_named": {
-        "expression": "max(32, round(a * min(2, max(1, b)) / 32) * 32)"
-      }
-    },
-    {
-      "id": 157,
-      "type": "LatentUpscaleModelLoader",
-      "pos": [
-        540,
-        6670
-      ],
-      "size": [
-        500,
-        100
-      ],
-      "flags": {},
-      "order": 19,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "LatentUpscaleModelLoader",
-        "cnr_id": "comfy-core",
-        "ver": "0.44.0",
-        "models": [
-          {
-            "name": "minimax_h3_latent_upscaler_3d_v1_bf16.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors",
-            "directory": "latent_upscale_models",
-            "hash": "4f57821f5837f32f7142b67d815606dbd7550f194e5c769f7d6c3f83b146a5e6",
-            "hash_type": "SHA256"
-          }
-        ]
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "LATENT_UPSCALE_MODEL",
-          "type": "LATENT_UPSCALE_MODEL",
-          "links": [
-            298
-          ]
-        }
-      ],
-      "widgets_values": [
-        "minimax_h3_latent_upscaler_3d_v1_bf16.safetensors"
-      ],
-      "widgets_values_named": {
-        "model_name": "minimax_h3_latent_upscaler_3d_v1_bf16.safetensors"
-      },
-      "color": "#223",
-      "bgcolor": "#335"
-    },
-    {
-      "id": 158,
-      "type": "MiniMaxH3LatentUpscaleWithModel",
-      "pos": [
-        1130,
-        6680
-      ],
-      "size": [
-        340,
-        170
-      ],
-      "flags": {},
-      "order": 35,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "MiniMaxH3LatentUpscaleWithModel",
-        "cnr_id": "comfy-core",
-        "ver": "0.44.0"
-      },
-      "inputs": [
-        {
-          "name": "model",
-          "type": "LATENT_UPSCALE_MODEL",
-          "link": 298
-        },
-        {
-          "name": "samples",
-          "type": "LATENT",
-          "link": 299
-        },
-        {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": 311
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": 314
-        }
-      ],
-      "outputs": [
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            305
-          ]
-        }
-      ],
-      "widgets_values": [
-        1536,
-        1536
-      ],
-      "widgets_values_named": {
-        "width": 1536,
-        "height": 1536
-      }
-    },
-    {
-      "id": 159,
-      "type": "ComfyMathExpression",
-      "pos": [
-        1590,
-        6040
-      ],
-      "size": [
-        370,
-        150
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 27,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "ComfyMathExpression",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [
-        {
-          "name": "values",
-          "type": "COMFY_AUTOGROW_V3",
-          "link": null
-        },
-        {
-          "label": "a",
-          "name": "values.a",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": 300
-        },
-        {
-          "label": "b",
-          "name": "values.b",
-          "shape": 7,
-          "type": "FLOAT,INT,BOOLEAN",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "FLOAT",
-          "type": "FLOAT",
-          "links": null
-        },
-        {
-          "name": "INT",
-          "type": "INT",
-          "links": [
-            315
-          ]
-        },
-        {
-          "name": "BOOL",
-          "type": "BOOLEAN",
-          "links": null
-        }
-      ],
-      "widgets_values": [
-        "max(0, a // 2)"
-      ],
-      "widgets_values_named": {
-        "expression": "max(0, a // 2)"
-      }
-    },
-    {
-      "id": 160,
-      "type": "SplitSigmas",
-      "pos": [
-        1600,
-        6250
-      ],
-      "size": [
-        340,
-        120
-      ],
-      "flags": {},
-      "order": 32,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "SplitSigmas",
-        "cnr_id": "comfy-core",
-        "ver": "0.44.0"
-      },
-      "inputs": [
-        {
-          "name": "sigmas",
-          "type": "SIGMAS",
-          "link": 301
-        },
-        {
-          "name": "step",
-          "type": "INT",
-          "widget": {
-            "name": "step"
-          },
-          "link": 315
-        }
-      ],
-      "outputs": [
-        {
-          "name": "high_sigmas",
-          "type": "SIGMAS",
-          "links": null
-        },
-        {
-          "name": "low_sigmas",
-          "type": "SIGMAS",
-          "links": [
-            316
-          ]
-        }
-      ],
-      "widgets_values": [
-        4
-      ],
-      "widgets_values_named": {
-        "step": 4
-      }
-    },
-    {
-      "id": 163,
-      "type": "SamplerCustomAdvanced",
-      "pos": [
-        2040,
-        6000
-      ],
-      "size": [
-        410,
-        550
-      ],
-      "flags": {},
-      "order": 36,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "SamplerCustomAdvanced",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [
-        {
-          "name": "noise",
-          "type": "NOISE",
-          "link": 302
-        },
-        {
-          "name": "guider",
-          "type": "GUIDER",
-          "link": 303
-        },
-        {
-          "name": "sampler",
-          "type": "SAMPLER",
-          "link": 304
-        },
-        {
-          "name": "sigmas",
-          "type": "SIGMAS",
-          "link": 316
-        },
-        {
-          "name": "latent_image",
-          "type": "LATENT",
-          "link": 305
-        }
-      ],
-      "outputs": [
-        {
-          "name": "output",
-          "type": "LATENT",
-          "links": [
-            307
-          ]
-        },
-        {
-          "name": "denoised_output",
-          "type": "LATENT",
-          "links": null
-        }
-      ]
-    },
-    {
-      "id": 164,
-      "type": "ComfySwitchNode",
-      "pos": [
-        2610,
-        5610
-      ],
-      "size": [
-        290,
-        90
-      ],
-      "flags": {},
-      "order": 37,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "ComfySwitchNode",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [
-        {
-          "name": "switch",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "switch"
-          },
-          "link": 308
-        },
-        {
-          "name": "on_false",
-          "shape": 7,
-          "type": "LATENT",
-          "link": 306
-        },
-        {
-          "name": "on_true",
-          "shape": 7,
-          "type": "LATENT",
-          "link": 307
-        }
-      ],
-      "outputs": [
-        {
-          "name": "output",
-          "type": "LATENT",
-          "links": [
-            280,
-            317
-          ]
-        }
-      ],
-      "widgets_values": [
-        false
-      ],
-      "widgets_values_named": {
-        "switch": false
-      }
-    },
-    {
       "id": 165,
+      "type": "LTXVSeparateAVLatent",
+      "pos": [
+        2560,
+        5520
+      ],
+      "size": [
+        180,
+        46
+      ],
+      "flags": {},
+      "order": 165,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "av_latent",
+          "type": "LATENT",
+          "link": 317
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "links": [
+            319
+          ]
+        },
+        {
+          "name": "audio_latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LTXVSeparateAVLatent"
+      }
+    },
+    {
+      "id": 166,
       "type": "SteppeLoadUpscaler",
       "pos": [
-        2580,
-        5920
+        2560,
+        5600
       ],
       "size": [
-        419.70609465738926,
+        360,
         106
       ],
       "flags": {},
-      "order": 265,
+      "order": 166,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -2130,57 +1578,18 @@
       }
     },
     {
-      "id": 166,
-      "type": "LTXVSeparateAVLatent",
-      "pos": [
-        2580,
-        6060
-      ],
-      "size": [
-        166.86666717529297,
-        46
-      ],
-      "flags": {},
-      "order": 266,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "av_latent",
-          "type": "LATENT",
-          "link": 317
-        }
-      ],
-      "outputs": [
-        {
-          "name": "video_latent",
-          "type": "LATENT",
-          "links": [
-            319
-          ]
-        },
-        {
-          "name": "audio_latent",
-          "type": "LATENT",
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "LTXVSeparateAVLatent"
-      }
-    },
-    {
       "id": 167,
       "type": "SteppeUpscaleLatent",
       "pos": [
-        3040,
-        5920
+        2560,
+        5740
       ],
       "size": [
-        409.6871530514313,
+        360,
         222
       ],
       "flags": {},
-      "order": 267,
+      "order": 167,
       "mode": 0,
       "inputs": [
         {
@@ -2225,150 +1634,6 @@
         "steps": 0,
         "seed": 949541282836610,
         "control_after_generate": "randomize"
-      }
-    },
-    {
-      "id": 168,
-      "type": "VAEDecode",
-      "pos": [
-        3480,
-        5920
-      ],
-      "size": [
-        173.4938076269109,
-        56.35443920173566
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 268,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "samples",
-          "type": "LATENT",
-          "link": 320
-        },
-        {
-          "name": "vae",
-          "type": "VAE",
-          "link": 321
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            322
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "VAEDecode",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      }
-    },
-    {
-      "id": 169,
-      "type": "CreateVideo",
-      "pos": [
-        3480,
-        6040
-      ],
-      "size": [
-        270,
-        174
-      ],
-      "flags": {},
-      "order": 269,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 322
-        },
-        {
-          "name": "audio",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": 323
-        }
-      ],
-      "outputs": [
-        {
-          "name": "VIDEO",
-          "type": "VIDEO",
-          "links": [
-            324
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "CreateVideo",
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "widgets_values": [
-        48,
-        8,
-        "sRGB",
-        "auto",
-        "none"
-      ],
-      "widgets_values_named": {
-        "fps": 48,
-        "bit_depth": 8,
-        "color_space": "sRGB",
-        "chroma_subsampling": "auto",
-        "codec": "none"
-      }
-    },
-    {
-      "id": 170,
-      "type": "SaveVideo",
-      "pos": [
-        3820,
-        6150
-      ],
-      "size": [
-        1340,
-        860
-      ],
-      "flags": {},
-      "order": 170,
-      "mode": 0,
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0"
-      },
-      "inputs": [
-        {
-          "name": "video",
-          "type": "VIDEO",
-          "link": 324
-        }
-      ],
-      "outputs": [
-        {
-          "name": "video",
-          "type": "VIDEO",
-          "links": null
-        }
-      ],
-      "widgets_values": [
-        "video/MiniMax_H3_Steppe",
-        "auto",
-        "auto",
-        "auto"
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "video/MiniMax_H3_Steppe",
-        "format": "auto",
-        "format.codec": "auto",
-        "codec": "auto"
       }
     }
   ],
@@ -2454,14 +1719,6 @@
       "LATENT"
     ],
     [
-      280,
-      164,
-      0,
-      122,
-      0,
-      "LATENT"
-    ],
-    [
       281,
       125,
       0,
@@ -2492,94 +1749,6 @@
       151,
       0,
       "MODEL"
-    ],
-    [
-      298,
-      157,
-      0,
-      158,
-      0,
-      "LATENT_UPSCALE_MODEL"
-    ],
-    [
-      299,
-      125,
-      0,
-      158,
-      1,
-      "LATENT"
-    ],
-    [
-      301,
-      124,
-      0,
-      160,
-      0,
-      "SIGMAS"
-    ],
-    [
-      302,
-      129,
-      0,
-      163,
-      0,
-      "NOISE"
-    ],
-    [
-      303,
-      126,
-      0,
-      163,
-      1,
-      "GUIDER"
-    ],
-    [
-      304,
-      123,
-      0,
-      163,
-      2,
-      "SAMPLER"
-    ],
-    [
-      305,
-      158,
-      0,
-      163,
-      4,
-      "LATENT"
-    ],
-    [
-      311,
-      154,
-      1,
-      158,
-      2,
-      "INT"
-    ],
-    [
-      314,
-      155,
-      1,
-      158,
-      3,
-      "INT"
-    ],
-    [
-      315,
-      159,
-      1,
-      160,
-      1,
-      "INT"
-    ],
-    [
-      316,
-      160,
-      1,
-      163,
-      3,
-      "SIGMAS"
     ],
     [
       261,
@@ -2652,46 +1821,6 @@
       136,
       8,
       "IMAGE"
-    ],
-    [
-      309,
-      115,
-      0,
-      154,
-      1,
-      "INT"
-    ],
-    [
-      310,
-      153,
-      0,
-      154,
-      2,
-      "FLOAT"
-    ],
-    [
-      312,
-      115,
-      1,
-      155,
-      1,
-      "INT"
-    ],
-    [
-      313,
-      153,
-      0,
-      155,
-      2,
-      "FLOAT"
-    ],
-    [
-      300,
-      142,
-      0,
-      159,
-      1,
-      "INT"
     ],
     [
       289,
@@ -2782,30 +1911,6 @@
       "BOOLEAN"
     ],
     [
-      306,
-      125,
-      0,
-      164,
-      1,
-      "LATENT"
-    ],
-    [
-      307,
-      163,
-      0,
-      164,
-      2,
-      "LATENT"
-    ],
-    [
-      308,
-      162,
-      0,
-      164,
-      0,
-      "BOOLEAN"
-    ],
-    [
       260,
       130,
       0,
@@ -2815,15 +1920,15 @@
     ],
     [
       317,
-      164,
+      125,
       0,
-      166,
+      165,
       0,
       "LATENT"
     ],
     [
       318,
-      165,
+      166,
       0,
       167,
       0,
@@ -2831,7 +1936,7 @@
     ],
     [
       319,
-      166,
+      165,
       0,
       167,
       1,
@@ -2841,41 +1946,9 @@
       320,
       167,
       0,
-      168,
+      122,
       0,
       "LATENT"
-    ],
-    [
-      321,
-      119,
-      0,
-      168,
-      1,
-      "VAE"
-    ],
-    [
-      322,
-      168,
-      0,
-      169,
-      0,
-      "IMAGE"
-    ],
-    [
-      323,
-      121,
-      0,
-      169,
-      1,
-      "AUDIO"
-    ],
-    [
-      324,
-      169,
-      0,
-      170,
-      0,
-      "VIDEO"
     ]
   ],
   "groups": [
@@ -2940,18 +2013,6 @@
       "flags": {}
     },
     {
-      "id": 12,
-      "title": "Latent Switch",
-      "bounding": [
-        2560,
-        5480,
-        360,
-        330
-      ],
-      "color": "#444",
-      "flags": {}
-    },
-    {
       "id": 4,
       "title": "Decoding and create video",
       "bounding": [
@@ -2976,71 +2037,25 @@
       "flags": {}
     },
     {
-      "id": 11,
-      "title": "Latent Upscale",
-      "bounding": [
-        500,
-        5860,
-        2000,
-        1130
-      ],
-      "color": "#444",
-      "flags": {}
-    },
-    {
-      "id": 8,
-      "title": "Upscale size",
-      "bounding": [
-        520,
-        5940,
-        975,
-        510
-      ],
-      "color": "#444",
-      "flags": {}
-    },
-    {
-      "id": 10,
-      "title": "Upscale latent",
-      "bounding": [
-        520,
-        6490,
-        975,
-        470
-      ],
-      "flags": {}
-    },
-    {
-      "id": 9,
-      "title": "Refinement",
-      "bounding": [
-        1530,
-        5940,
-        950,
-        1020
-      ],
-      "flags": {}
-    },
-    {
       "id": 13,
       "title": "feature flags",
       "bounding": [
         70,
         5910,
         370,
-        680
+        340
       ],
       "color": "#444",
       "flags": {}
     },
     {
       "id": 14,
-      "title": "Steppe 2x upscale (size and frame rate)",
+      "title": "Steppe 2x upscale",
       "bounding": [
-        2560,
-        5860,
-        1220,
-        400
+        2540,
+        5480,
+        400,
+        520
       ],
       "color": "#3f789e",
       "flags": {}
