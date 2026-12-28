@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/49ed52c23c5ac86cb09cf35e594b975114e4e7d0/'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/82545f86a2d3ad5b3a180a7e35ea0211f2242497/'
 NOTEBOOK = 'f40e480982fbadc8e25414d75ac118bf7813880937dcebaaf31fc04e52ca34f4'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
@@ -69,9 +69,13 @@ def fetch(url, token=None):
     return r.content
 
 
+STEPPE = '85834f35faf3e16eac564785036ab9b09bcaa2ed1b23c2cab894ddf99bde8c52'
+
+
 def setup(hf, civitai):
     install, download, nodes = cells(fetch(BASE + 'ComfyUI-Colab.ipynb'))
     (ROOT / 'goat-source.json').write_bytes(verified(fetch(BASE + 'workflows/H3_GOAT_Realism.json'), GOAT))
+    steppe = verified(fetch(BASE + 'workflows/H3_Singularity_Image_to_Video-STEPPE.json'), STEPPE)
     archive = fetch('https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz')
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         (ROOT / 'caddy').write_bytes(verified(tar.extractfile('caddy').read(), CADDY))
@@ -91,6 +95,7 @@ def setup(hf, civitai):
         if job.wait():
             raise RuntimeError('Model download failed; see preceding log')
     starter()
+    (APP / 'user/default/workflows/H3_Singularity_Image_to_Video-STEPPE.json').write_bytes(steppe)
 
 
 GATE = '''{
@@ -210,6 +215,7 @@ if __name__ == '__main__':
         here = Path(__file__).resolve().parent
         scripts = cells((here / 'ComfyUI-Colab.ipynb').read_bytes())
         verified((here / 'workflows/H3_GOAT_Realism.json').read_bytes(), GOAT)
+        verified((here / 'workflows/H3_Singularity_Image_to_Video-STEPPE.json').read_bytes(), STEPPE)
         for script in scripts:
             compile(script, '<cell>', 'exec')
         assert scripts[1].count('= True #@param') == 6 and 'fl2va_pruned' not in scripts[1]
