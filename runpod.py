@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/82545f86a2d3ad5b3a180a7e35ea0211f2242497/'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/089c9fff2087f32c89031998d242788d3e4526da/'
 NOTEBOOK = 'f40e480982fbadc8e25414d75ac118bf7813880937dcebaaf31fc04e52ca34f4'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
@@ -69,7 +69,7 @@ def fetch(url, token=None):
     return r.content
 
 
-STEPPE = '85834f35faf3e16eac564785036ab9b09bcaa2ed1b23c2cab894ddf99bde8c52'
+STEPPE = 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02'
 
 
 def setup(hf, civitai):
