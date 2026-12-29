@@ -5,9 +5,10 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/1da2ea618888283f1d7f9daa3913f83ce7b537f8/'
-NOTEBOOK = 'c4d10aee9f53b18948d8167f5d319316db08650f2bc40996ec1dc430e209fd04'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/5429494862b16941a864d66ce6639b7b43df6aa9/'
+NOTEBOOK = 'fb40e90ec0926e8fd0d48b27f9a28b03b7654b77eafaf5fa03d1caeebddffecd'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
+LOOKSHEETS = '1fa9cee625d35a559551953c6a1a55900e29d7c11b92f7b0e4384129a077f4d1'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
 
@@ -25,6 +26,7 @@ def cells(raw):
     models = c['models'].split('workflow_nodes = set()')[0].replace('= False #@param', '= True #@param')
     models = ''.join(line for line in models.splitlines(True) if 'minimax_h3_fl2va_pruned_int8_convrot' not in line)
     models = models.replace('response = requests.get(GOAT, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', "graph = json.loads((root / 'goat-source.json').read_bytes())")
+    models = models.replace('response = requests.get(LOOKSHEETS, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', "graph = json.loads((root / 'looksheet-source.json').read_bytes())")
     nodes = "\n(root / 'h3-nodes.json').write_text(json.dumps(sorted(prepare_nodes())))\n"
     return install, common + models + '\ndownload_models()', common + models + nodes
 
@@ -70,13 +72,13 @@ def fetch(url, token=None):
 
 
 WORKFLOWS = {'H3_Singularity_Image_to_Video-STEPPE.json': 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02',
-             'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea',
-             'H3_LookSheets_Singularity.json': '1fa9cee625d35a559551953c6a1a55900e29d7c11b92f7b0e4384129a077f4d1'}
+             'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea'}
 
 
 def setup(hf, civitai):
     install, download, nodes = cells(fetch(BASE + 'ComfyUI-Colab.ipynb'))
     (ROOT / 'goat-source.json').write_bytes(verified(fetch(BASE + 'workflows/H3_GOAT_Realism.json'), GOAT))
+    (ROOT / 'looksheet-source.json').write_bytes(verified(fetch(BASE + 'workflows/H3_LookSheets_Singularity.json'), LOOKSHEETS))
     extra = {name: verified(fetch(BASE + 'workflows/' + name), digest) for name, digest in WORKFLOWS.items()}
     archive = fetch('https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz')
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -218,6 +220,7 @@ if __name__ == '__main__':
         here = Path(__file__).resolve().parent
         scripts = cells((here / 'ComfyUI-Colab.ipynb').read_bytes())
         verified((here / 'workflows/H3_GOAT_Realism.json').read_bytes(), GOAT)
+        verified((here / 'workflows/H3_LookSheets_Singularity.json').read_bytes(), LOOKSHEETS)
         for name, digest in WORKFLOWS.items():
             verified((here / 'workflows' / name).read_bytes(), digest)
         for script in scripts:
