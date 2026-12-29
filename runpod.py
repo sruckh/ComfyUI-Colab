@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/af7070e8d3114694897625d13171b77e780fd553/'
-NOTEBOOK = '6d075d18dc405b23b4b86b0b76f46f8e97058c1a7c9d3eca47540431b1b8a3c1'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/1da2ea618888283f1d7f9daa3913f83ce7b537f8/'
+NOTEBOOK = 'c4d10aee9f53b18948d8167f5d319316db08650f2bc40996ec1dc430e209fd04'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
