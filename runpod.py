@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/58ae6042afc7dcfc102bfef98586a9a001be28ec/'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/5f72e59bda18eb00c1e2d64d6c5a95015bbc0703/'
 NOTEBOOK = '80105a7d45f4d659532c099f77215329800e0c30c52a9dcc33fb28fac963cbdd'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
@@ -72,7 +72,7 @@ def fetch(url, token=None):
 
 WORKFLOWS = {'H3_Singularity_Image_to_Video-STEPPE.json': 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02',
              'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea'}
-LOOKSHEETS = 'cc26c04068a1d5940d8df588862d0ba6e49efb790974d461f5de1b3adbe5cf6c'
+LOOKSHEETS = '8d2be261d2a98f7692e0712a72a2e438c7979f58fa93c8ad6484b12633831f5e'
 
 
 def setup(hf, civitai):
