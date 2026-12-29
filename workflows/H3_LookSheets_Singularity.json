@@ -2,7 +2,7 @@
   "id": "f92549fb-96ce-4969-b15e-c00015ff3198",
   "revision": 0,
   "last_node_id": 909,
-  "last_link_id": 1314,
+  "last_link_id": 1315,
   "nodes": [
     {
       "id": 245,
@@ -4524,7 +4524,8 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            660
+            660,
+            1315
           ]
         }
       ],
@@ -6069,7 +6070,7 @@
           "name": "image_pass",
           "shape": 7,
           "type": "IMAGE",
-          "link": null
+          "link": 1315
         },
         {
           "label": "model_pass",
@@ -8123,6 +8124,14 @@
       1,
       334,
       0,
+      "IMAGE"
+    ],
+    [
+      1315,
+      187,
+      0,
+      684,
+      1,
       "IMAGE"
     ]
   ],
