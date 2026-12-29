@@ -24,8 +24,8 @@ def cells(raw):
     common = install.split('if not root.is_dir()')[0] + "\npip = [python, '-m', 'pip', 'install', '-q']\n"
     models = c['models'].split('workflow_nodes = set()')[0].replace('= False #@param', '= True #@param')
     models = ''.join(line for line in models.splitlines(True) if 'minimax_h3_fl2va_pruned_int8_convrot' not in line)
-    for k in ('GOAT', 'LOOKSHEETS'):
-        models = models.replace(f'response = requests.get({k}, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', f"graph = json.loads((root / '{k.lower()}-source.json').read_bytes())")
+    for k, f in (('GOAT', 'goat'), ('LOOKSHEETS', 'looksheet')):
+        models = models.replace(f'response = requests.get({k}, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', f"graph = json.loads((root / '{f}-source.json').read_bytes())")
     nodes = "\n(root / 'h3-nodes.json').write_text(json.dumps(sorted(prepare_nodes())))\n"
     return install, common + models + '\ndownload_models()', common + models + nodes
 
