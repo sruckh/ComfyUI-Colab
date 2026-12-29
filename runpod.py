@@ -71,7 +71,7 @@ def fetch(url, token=None):
 
 WORKFLOWS = {'H3_Singularity_Image_to_Video-STEPPE.json': 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02',
              'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea',
-             'H3_LookSheets_Singularity.json': '1bd7eebb261cc1841e7ffb40966a92c4429eebf0cadf5b7492e799fdf212ab96'}
+             'H3_LookSheets_Singularity.json': '1fa9cee625d35a559551953c6a1a55900e29d7c11b92f7b0e4384129a077f4d1'}
 
 
 def setup(hf, civitai):
