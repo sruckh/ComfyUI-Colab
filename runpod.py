@@ -8,7 +8,6 @@ PY = ROOT / 'comfy-venv/bin/python'
 BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/5429494862b16941a864d66ce6639b7b43df6aa9/'
 NOTEBOOK = 'fb40e90ec0926e8fd0d48b27f9a28b03b7654b77eafaf5fa03d1caeebddffecd'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
-LOOKSHEETS = '1fa9cee625d35a559551953c6a1a55900e29d7c11b92f7b0e4384129a077f4d1'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
 
@@ -21,12 +20,12 @@ def verified(data, digest):
 
 def cells(raw):
     c = {x['id']: ''.join(x['source']) for x in json.loads(verified(raw, NOTEBOOK))['cells']}
-    install = c['install'].replace('/content', '/workspace')  # Latest stable ComfyUI release, as on Colab.
+    install = c['install'].replace('/content', '/workspace')  # As on Colab.
     common = install.split('if not root.is_dir()')[0] + "\npip = [python, '-m', 'pip', 'install', '-q']\n"
     models = c['models'].split('workflow_nodes = set()')[0].replace('= False #@param', '= True #@param')
     models = ''.join(line for line in models.splitlines(True) if 'minimax_h3_fl2va_pruned_int8_convrot' not in line)
-    models = models.replace('response = requests.get(GOAT, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', "graph = json.loads((root / 'goat-source.json').read_bytes())")
-    models = models.replace('response = requests.get(LOOKSHEETS, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', "graph = json.loads((root / 'looksheet-source.json').read_bytes())")
+    for k in ('GOAT', 'LOOKSHEETS'):
+        models = models.replace(f'response = requests.get({k}, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', f"graph = json.loads((root / '{k.lower()}-source.json').read_bytes())")
     nodes = "\n(root / 'h3-nodes.json').write_text(json.dumps(sorted(prepare_nodes())))\n"
     return install, common + models + '\ndownload_models()', common + models + nodes
 
@@ -38,7 +37,7 @@ def starter():
         return
     path = next((ROOT / 'comfy-venv/lib').glob('python*/site-packages/comfyui_workflow_templates_json/templates/video_minimax_h3_r2v.json'), None)
     raw = path.read_bytes() if path else b''
-    # The node ids below match this template; a newer ComfyUI release may ship a different one.
+    # Node ids match this template; a newer release may differ.
     if hashlib.sha256(raw).hexdigest() != '20d2d5877aecde6a98a2055fb0b8cd2b69e27d529908cba2e80a4af4e3e2beb6':
         print('Skipped', dest.name, '- this ComfyUI release changed the stock Image to Video template.')
         return
@@ -73,6 +72,7 @@ def fetch(url, token=None):
 
 WORKFLOWS = {'H3_Singularity_Image_to_Video-STEPPE.json': 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02',
              'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea'}
+LOOKSHEETS = '1fa9cee625d35a559551953c6a1a55900e29d7c11b92f7b0e4384129a077f4d1'
 
 
 def setup(hf, civitai):
