@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/2855a2f8e46ade264919b229b031fb43c1492a88/'
-NOTEBOOK = '05a1bcf7e02498a5d0945de74de16e716e88c2f460ce1efad5effe8f9f1fee47'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/82be4cc6f64c2e5689eab6ed43349537c035012c/'
+NOTEBOOK = '80105a7d45f4d659532c099f77215329800e0c30c52a9dcc33fb28fac963cbdd'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -132,6 +132,7 @@ GATE = '''{
 
 
 def serve(password):
+    import re
     import requests
     caddy = ROOT / 'caddy'
     verified(caddy.read_bytes(), CADDY)
@@ -158,6 +159,8 @@ def serve(password):
         raise RuntimeError('Authentication or CUDA check failed')
     info = requests.get(base + '/api/object_info', auth=login, timeout=45).json()
     missing = set(json.loads((ROOT / 'h3-nodes.json').read_text())) - set(info)
+    # Subgraph instances (UUID node types) resolve from the workflow definitions, not /object_info.
+    missing = {t for t in missing if not re.fullmatch(r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}', t)}
     if missing:
         raise RuntimeError(f'Missing nodes: {sorted(missing)}')
     manager = requests.get(base + '/api/v2/manager/version', auth=login, timeout=5)
