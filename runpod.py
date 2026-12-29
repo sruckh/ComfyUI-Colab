@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/d49dba716191985c656c1ee969a39a4bde7518ff/'
-NOTEBOOK = '933a260d98b66d568405a53a7727b3bebdf12348813334fe79e30913c8b152a9'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/af7070e8d3114694897625d13171b77e780fd553/'
+NOTEBOOK = '6d075d18dc405b23b4b86b0b76f46f8e97058c1a7c9d3eca47540431b1b8a3c1'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -70,7 +70,8 @@ def fetch(url, token=None):
 
 
 WORKFLOWS = {'H3_Singularity_Image_to_Video-STEPPE.json': 'b234be8092af866779763d5d5c378b816a43d8e12a76af61e041e140dd290d02',
-             'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea'}
+             'H3_Singularity_Image_to_Video-TAOMATE.json': '50865e77859dc70d367b05a521f88c71b96f6c3345ac7cdc7177c6d471ecb2ea',
+             'H3_LookSheets_Singularity.json': '1bd7eebb261cc1841e7ffb40966a92c4429eebf0cadf5b7492e799fdf212ab96'}
 
 
 def setup(hf, civitai):
@@ -221,7 +222,7 @@ if __name__ == '__main__':
             verified((here / 'workflows' / name).read_bytes(), digest)
         for script in scripts:
             compile(script, '<cell>', 'exec')
-        assert scripts[1].count('= True #@param') == 7 and 'fl2va_pruned' not in scripts[1]
+        assert scripts[1].count('= True #@param') == 8 and 'fl2va_pruned' not in scripts[1]
         assert "tag = latest(repo)['tag_name']" in scripts[0], 'ComfyUI must follow the latest release'
         assert 'requests.get(GOAT' not in scripts[2] and 'goat-source.json' in scripts[2]
         args, env = template()
