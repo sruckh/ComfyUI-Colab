@@ -48,7 +48,8 @@ The default models don't require an account. For gated files or higher Hub rate 
 
 | What you want to do | Workflow |
 | --- | --- |
-| Animate one picture | [Image to Video](#minimax-h3-image-to-video) or [Singularity V3 FAST](#singularity-v3-fast) |
+| **Start here:** animate a picture, including fast motion, several shots and cartoons | [GOAT Realism](#minimax-h3-goat-realism) |
+| Animate one picture with a smaller or faster workflow | [Image to Video](#minimax-h3-image-to-video) or [Singularity V3 FAST](#singularity-v3-fast) |
 | Start from a prompt and double size and frame rate | [Steppe H3 Video](#steppe-h3-video) |
 | Upscale using a reference image | [TaoMate RefVSR](#taomate-refvsr) |
 | Use reference pictures, video or voices | [GOAT Realism](#minimax-h3-goat-realism) |
@@ -64,16 +65,18 @@ The [CrispVAE license](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE#lice
 
 | Workflow | Sampling and output |
 |---|---|
-| [FAST](./workflows/H3_Singularity_Image_to_Video-FAST.json) | Start here. Heun, 8-step Turbo, 1.5× latent upscale with uncached refinement, 24 fps. |
+| [FAST](./workflows/H3_Singularity_Image_to_Video-FAST.json) | The simplest of the four. Heun, 8-step Turbo, 1.5× latent upscale with uncached refinement, 24 fps. |
 | [SELFLIFT-FAST](./workflows/H3_Singularity_Image_to_Video-SELFLIFT-FAST.json) | Euler with beta scheduling and Sol sparse attention. Four steps at half resolution, four at the selected size, 24 fps. |
-| [STEPPE-FAST](./workflows/H3_Singularity_Image_to_Video-STEPPE-FAST.json) | Heun, 8-step Turbo, then Steppe doubles width, height and frame rate to 48 fps. |
+| [STEPPE-FAST](./workflows/H3_Singularity_Image_to_Video-STEPPE-FAST.json) | Heun, 8-step Turbo, then Steppe doubles width, height and frame rate to 48 fps. For slow, gentle motion. |
 | [SELFLIFT-REALISM](./workflows/H3_Singularity_Image_to_Video-SELFLIFT-REALISM.json) | For fast motion. Three steps at 75% scale, five at the selected size, or all eight at the selected size with **Use SelfLift** off. LiteCa, sparse attention, CrispVAE and Realism V2 start off, 24 fps. |
 
 Upload a picture and refer to it as `<Picture 1>` in the prompt. All four start at **5 seconds** with fixed seeds. Change the seed or select **randomize** for new takes. These workflows use Singularity V3 pruned INT8 and Pika Flex Turbo HD. The [SelfLift](https://github.com/facok/comfyui-SelfLift) variant follows [amao2001’s two-stage example](https://github.com/amao2001/ganloss-latent-space/blob/be0fe2e7cd11f21109cd2b62af560789fdf1142c/workflow/2026-12-28%20liteca%2Bcrisp%20vae/h3_acc_ref2va_2_stage_with_liteca_withcrispnode.json).
 
 - **Sampling:** select the green [LiteCa Feature Cache](https://github.com/WASasquatch/liteca-comfyui) node and press **Ctrl+B** to bypass or restore it. It starts in `quality` mode (`0.15` to `0.70`) with caches in system RAM, except in SELFLIFT-REALISM, where it starts bypassed. For more caching try `balanced` with end `1.0`. Leave context windows and SelfLift tiling off. The step map shows which steps used the cache.
 - **Decoding:** if you run out of VRAM or see unwanted texture, switch **Use CrispVAE** off to return to the stock video VAE. Keep the dedicated [CrispVAE loader](https://github.com/dheeai/ComfyUI-H3-CrispVAE) for the CrispVAE file. Stock **Load VAE** skips its detail processing. Audio uses the original FP32 VAE either way.
-- **Smeared hands or ghost edges in motion:** try SELFLIFT-REALISM. If they remain, turn **Use SelfLift** off, which is slower. Render one shot at a time, or set a duration that covers every timestamp in a storyboard prompt.
+- **Smeared hands or ghost edges in motion:** try SELFLIFT-REALISM. If they remain, turn **Use SelfLift** off, which is slower.
+- **Fast cartoon motion:** use [GOAT Realism](#minimax-h3-goat-realism). In one test with the same picture and prompt, it kept faces and props intact. [TAOMATE](./workflows/H3_Singularity_Image_to_Video-TAOMATE.json) had clean lines but duplicated a carried bucket. FAST had clean close-ups but smeared the bucket and feet in the wide shot. STEPPE-FAST broke up faces and hair, and its 48 fps mostly repeated drawings.
+- **Storyboard prompts:** render one shot at a time, or set a duration that runs past the last timestamp. Shorter clips squeeze the later shots.
 - **Realism V2:** turn it on for live action and leave it off for animation. It needs the [Civitai key](#minimax-h3-goat-realism). Without it, the LoRA node is bypassed.
 
 <details>
@@ -143,7 +146,7 @@ Check `download_goat_realism` in cell 3. It needs **~42 GiB** on its own. It use
 
 The [Realism V2 LoRA](https://civitai.com/models/3041489) (Base H3 file, 71 MB) can only be downloaded from Civitai after you sign in. Create an API key under [Civitai account settings](https://civitai.com/user/account), add it as a Colab secret named `CIVITAI_TOKEN` and allow notebook access. Without the key, the workflow still works, but both Realism LoRA nodes are bypassed.
 
-Open **Workflows → H3_GOAT_Realism.json**. Upload **Reference picture 1**, write the prompt, set the draft size (the final video is twice that size) and the duration, then run it. Switch on extra pictures, voice clips or **VIDEO REFERENCE 1** (a 2–15 s clip, `<Video 1>` in the prompt) with **Ctrl+B**. The notes inside the workflow explain the prompt tags. The saved copy comes from [`workflows/H3_GOAT_Realism.json`](./workflows/H3_GOAT_Realism.json) and is fetched from this repo's `main` branch. It points its upscaler loader at `minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors`.
+Open **Workflows → H3_GOAT_Realism.json**. Upload **Reference picture 1**, write the prompt, set the draft size (the final video is twice that size) and the duration, then run it. Switch on extra pictures, voice clips or **VIDEO REFERENCE 1** (a 2–15 s clip, `<Video 1>` in the prompt) with **Ctrl+B**. The first pass uses `heun`, which gave livelier faces and motion than `lcm` in our cartoon test. For faster drafts, set the **Sampler: heun** node to `lcm`. The notes inside the workflow explain the prompt tags. The saved copy comes from [`workflows/H3_GOAT_Realism.json`](./workflows/H3_GOAT_Realism.json) and is fetched from this repo's `main` branch. It points its upscaler loader at `minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors`.
 
 Cell 3 adds the pinned [Goohai MiniMax H3 Integration](https://github.com/goohai/Goohai-MiniMax-H3_Integration) pack (GPL-3.0) for the second-pass tiled sampler, plus KJNodes and VideoHelperSuite. If SageAttention fails to build, open **H3_GOAT_Realism_no_Sage.json** instead.
 
@@ -164,7 +167,7 @@ New pods include the original Singularity workflows and all four [FAST variants]
 3. Keep the **80 GB container disk** for ComfyUI. Mount the **300 GB volume disk** at `/workspace-global` for models. If you attach a global volume instead, it replaces the volume disk. Keep **Set overrides → Volume mount path** at `/workspace-global`. A global volume at `/workspace` breaks installation because it doesn't support the required file permissions.
 4. Wait for `ComfyUI ready` in the logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a failed login was cached, try a private window.
 
-**Use Workflows, not the stock Image to Video template.** The Runpod install omits the stock FL2VA model. Choose a file starting with `H3_Singularity_Image_to_Video`:
+**Use Workflows, not the stock Image to Video template.** The Runpod install omits the stock FL2VA model. Start with **[H3_GOAT_Realism.json](#minimax-h3-goat-realism)**, or choose a file starting with `H3_Singularity_Image_to_Video`:
 
 - **`H3_Singularity_Image_to_Video.json`** uses one picture, Heun and a 1.5× latent upscale. If the installed ComfyUI starter template has changed, the launcher skips this file. Use [FAST](./workflows/H3_Singularity_Image_to_Video-FAST.json) with LiteCa bypassed and **Use CrispVAE** off for a comparable baseline.
 - **[FAST, SELFLIFT-FAST or STEPPE-FAST](#singularity-v3-fast)** use LiteCa and CrispVAE with independent controls.

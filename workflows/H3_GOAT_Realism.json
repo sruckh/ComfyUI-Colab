@@ -2831,7 +2831,7 @@
 			],
 			"color":"#555555",
 			"widgets_values":[
-				"lcm"
+				"heun"
 			],
 			"inputs":[
 				{
@@ -2848,7 +2848,7 @@
 				
 			},
 			"type":"KSamplerSelect",
-			"title":"Sampler: lcm",
+			"title":"Sampler: heun",
 			"mode":0,
 			"bgcolor":"#353535",
 			"size":[
@@ -2870,7 +2870,7 @@
 			},
 			"order":21,
 			"widgets_values_named":{
-				"sampler_name":"lcm"
+				"sampler_name":"heun"
 			}
 		},
 		{

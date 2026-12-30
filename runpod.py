@@ -7,7 +7,7 @@ APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
 BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/main/'
 NOTEBOOK = 'dae2abbd8910c73da859355d1c26732816950dc3289116df1a1a9aa579d9adf1'
-GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
+GOAT = '8b1f402e632f6c92d18707c6cb5266f5d66660054d058c9bbfabb406a068c0c4'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
 
