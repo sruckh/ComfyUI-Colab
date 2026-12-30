@@ -58,7 +58,7 @@ The default models don't require an account. For gated files or higher Hub rate 
 
 ## Singularity V3 FAST
 
-On Colab, check `download_fast_h3` in cell 3. For FAST alone, uncheck `download_minimax_h3`. You don't need to select Steppe or either face workflow. The [Runpod template](#runpod-singularity-v3-on-an-rtx-5090) includes FAST by default on new pods. Both setups install all three files under **Workflows** without a manual upload.
+On Colab, check `download_fast_h3` in cell 3. For FAST alone, uncheck `download_minimax_h3`. You don't need to select Steppe or either face workflow. The [Runpod template](#runpod-singularity-v3-on-an-rtx-5090) includes FAST by default on new pods. Both setups install all four files under **Workflows** without a manual upload.
 
 The [CrispVAE license](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE#license) requires separate authorization in the EU, UK, South Korea and US. The INT8 encoder/decoder adds **2.23 GiB** to a full install.
 
@@ -67,11 +67,14 @@ The [CrispVAE license](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE#lice
 | [FAST](./workflows/H3_Singularity_Image_to_Video-FAST.json) | Start here. Heun, 8-step Turbo, 1.5× latent upscale with uncached refinement, 24 fps. |
 | [SELFLIFT-FAST](./workflows/H3_Singularity_Image_to_Video-SELFLIFT-FAST.json) | Euler with beta scheduling and Sol sparse attention. Four steps at half resolution, four at the selected size, 24 fps. |
 | [STEPPE-FAST](./workflows/H3_Singularity_Image_to_Video-STEPPE-FAST.json) | Heun, 8-step Turbo, then Steppe doubles width, height and frame rate to 48 fps. |
+| [SELFLIFT-REALISM](./workflows/H3_Singularity_Image_to_Video-SELFLIFT-REALISM.json) | For fast motion. Three steps at 75% scale, five at the selected size, or all eight at the selected size with **Use SelfLift** off. LiteCa, sparse attention, CrispVAE and Realism V2 start off, 24 fps. |
 
-Upload a picture and refer to it as `<Picture 1>` in the prompt. All three start at **5 seconds** with fixed seeds. Change the seed or select **randomize** for new takes. These workflows use Singularity V3 pruned INT8 and Pika Flex Turbo HD. The [SelfLift](https://github.com/facok/comfyui-SelfLift) variant follows [amao2001’s two-stage example](https://github.com/amao2001/ganloss-latent-space/blob/be0fe2e7cd11f21109cd2b62af560789fdf1142c/workflow/2026-12-28%20liteca%2Bcrisp%20vae/h3_acc_ref2va_2_stage_with_liteca_withcrispnode.json).
+Upload a picture and refer to it as `<Picture 1>` in the prompt. All four start at **5 seconds** with fixed seeds. Change the seed or select **randomize** for new takes. These workflows use Singularity V3 pruned INT8 and Pika Flex Turbo HD. The [SelfLift](https://github.com/facok/comfyui-SelfLift) variant follows [amao2001’s two-stage example](https://github.com/amao2001/ganloss-latent-space/blob/be0fe2e7cd11f21109cd2b62af560789fdf1142c/workflow/2026-12-28%20liteca%2Bcrisp%20vae/h3_acc_ref2va_2_stage_with_liteca_withcrispnode.json).
 
-- **Sampling:** select the green [LiteCa Feature Cache](https://github.com/WASasquatch/liteca-comfyui) node and press **Ctrl+B** to bypass or restore it. It starts in `quality` mode (`0.15` to `0.70`) with caches in system RAM. For more caching try `balanced` with end `1.0`. Leave context windows and SelfLift tiling off. The step map shows which steps used the cache.
+- **Sampling:** select the green [LiteCa Feature Cache](https://github.com/WASasquatch/liteca-comfyui) node and press **Ctrl+B** to bypass or restore it. It starts in `quality` mode (`0.15` to `0.70`) with caches in system RAM, except in SELFLIFT-REALISM, where it starts bypassed. For more caching try `balanced` with end `1.0`. Leave context windows and SelfLift tiling off. The step map shows which steps used the cache.
 - **Decoding:** if you run out of VRAM or see unwanted texture, switch **Use CrispVAE** off to return to the stock video VAE. Keep the dedicated [CrispVAE loader](https://github.com/dheeai/ComfyUI-H3-CrispVAE) for the CrispVAE file. Stock **Load VAE** skips its detail processing. Audio uses the original FP32 VAE either way.
+- **Smeared hands or ghost edges in motion:** try SELFLIFT-REALISM. If they remain, turn **Use SelfLift** off, which is slower. Render one shot at a time, or set a duration that covers every timestamp in a storyboard prompt.
+- **Realism V2:** turn it on for live action and leave it off for animation. It needs the [Civitai key](#minimax-h3-goat-realism). Without it, the LoRA node is bypassed.
 
 <details>
 <summary>Compare render time and quality</summary>
@@ -154,7 +157,7 @@ The saved copy of the pack's example workflow uses Singularity V3 pruned INT8 in
 
 ## Runpod: Singularity V3 on an RTX 5090
 
-New pods include the original Singularity workflows and all three [FAST variants](#singularity-v3-fast). The launcher downloads about **125.5 GiB** of models on an empty volume. Review the [CrispVAE license](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE#license) before deploying.
+New pods include the original Singularity workflows and all four [FAST variants](#singularity-v3-fast). The launcher downloads about **125.5 GiB** of models on an empty volume. Review the [CrispVAE license](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE#license) before deploying.
 
 1. In [Runpod Secrets](https://console.runpod.io/user/secrets), set `HF_TOKEN` (Hugging Face read token), `CIVITAI_TOKEN` (Civitai API key) and `COMFY_PASSWORD` (16–64 printable ASCII characters, no surrounding whitespace). For [Look Sheet captions](#h3-look-sheet), set `OPENAI_API_KEY` to your Omniroute key.
 2. Open [ComfyUI Singularity V3 - RTX 5090](https://console.runpod.io/deploy?template=ipijmz3yhk). Select **one RTX 5090** with at least 80 GB host RAM. Set a stop time for this deployment.
@@ -165,6 +168,7 @@ New pods include the original Singularity workflows and all three [FAST variants
 
 - **`H3_Singularity_Image_to_Video.json`** uses one picture, Heun and a 1.5× latent upscale. If the installed ComfyUI starter template has changed, the launcher skips this file. Use [FAST](./workflows/H3_Singularity_Image_to_Video-FAST.json) with LiteCa bypassed and **Use CrispVAE** off for a comparable baseline.
 - **[FAST, SELFLIFT-FAST or STEPPE-FAST](#singularity-v3-fast)** use LiteCa and CrispVAE with independent controls.
+- **[SELFLIFT-REALISM](#singularity-v3-fast)** starts with those shortcuts off, for clips with fast motion.
 - **[STEPPE](./workflows/H3_Singularity_Image_to_Video-STEPPE.json)** saves one clip at twice the draft width, height and frame rate (48 fps).
 - **[TAOMATE](./workflows/H3_Singularity_Image_to_Video-TAOMATE.json)** runs two reference-guided steps at the final resolution. It saves a 24 fps clip at 2× size, adjustable up to 3× with **Float (upscale factor)**. If `comfy kitchen attention` is unavailable, bypass **Model Attention Backend** and **Block Sparse Attention** with **Ctrl+B**.
 

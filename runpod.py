@@ -6,7 +6,7 @@ ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
 BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/main/'
-NOTEBOOK = '216b8d677cdf4c90c13bee1b444c73d6617c8242b23c7525a21b9a2fc1df76aa'
+NOTEBOOK = 'dae2abbd8910c73da859355d1c26732816950dc3289116df1a1a9aa579d9adf1'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -244,7 +244,7 @@ if __name__ == '__main__':
         manifest = next(n.value for n in ast.parse(scripts[2]).body if isinstance(n, ast.Assign) and
                         getattr(n.targets[0], 'id', None) == 'FAST_WORKFLOWS')
         fast = ast.literal_eval(manifest)
-        assert len(fast) == 3
+        assert len(fast) == 4
         for name, digest in fast.items():
             graph = json.loads(verified((here / 'workflows' / name).read_bytes(), digest))
             nodes = {n['id']: n for n in graph['nodes']}
@@ -254,7 +254,9 @@ if __name__ == '__main__':
             assert nodes[271]['type'] == 'LiteCaFeatureCache' and edges[124, 'model'] == 271
             assert nodes[274]['type'] == 'MiniMaxH3CrispVAELoader'
             assert edges[276, 'on_true'] == 274 and edges[276, 'on_false'] == 119
-            assert edges[136, 'vae'] == edges[122, 'vae'] == 276 and edges[121, 'vae'] == 120
+            # REALISM encodes with the stock VAE; its switch only changes the final decode.
+            assert edges[136, 'vae'] == (119 if 'REALISM' in name else 276)
+            assert edges[122, 'vae'] == 276 and edges[121, 'vae'] == 120
             assert edges[272 if 'SELFLIFT' in name else 126, 'model'] == 271
             if 163 in nodes:
                 assert edges[edges[163, 'guider'], 'model'] == 152
@@ -264,6 +266,6 @@ if __name__ == '__main__':
         command = json.loads(args)
         probe = subprocess.run([sys.executable, *command['entrypoint'][1:], *command['cmd']], env={**os.environ, **env, 'RUNPOD_POD_ID': ''}, capture_output=True, text=True)
         assert probe.returncode == 1 and probe.stderr.strip() == 'Run on a Runpod GPU Pod or use --check', probe.stderr
-        print(f'Notebook, workflow checksums, three FAST graphs and launcher verified. dockerArgs: {len(args)}/4000 characters.')
+        print(f'Notebook, workflow checksums, four FAST graphs and launcher verified. dockerArgs: {len(args)}/4000 characters.')
     else:
         main()
