@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="416" viewBox="0 0 1200 416" role="img" aria-labelledby="title desc">
+  <title id="title">MiniMax H3 video in ComfyUI</title>
+  <desc id="desc">An illustrated ComfyUI workflow connects a picture of a balloon over a lake and the prompt “Slow push-in” to a closer shot with a 24 fps video timeline and an audio waveform.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#66699a"/><stop offset=".27" stop-color="#e98983"/>
+      <stop offset=".52" stop-color="#ffbe71"/><stop offset=".73" stop-color="#ffe7ac"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#ffd29a"/><stop offset=".38" stop-color="#cf8881"/>
+      <stop offset="1" stop-color="#435179"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="0" y1=".2" x2=".94" y2=".55">
+      <stop stop-color="#ffb539"/><stop offset=".34" stop-color="#ff6339"/>
+      <stop offset=".74" stop-color="#c22f42"/><stop offset="1" stop-color="#6d2344"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="544" height="306" rx="14"/></clipPath>
+    <clipPath id="photo"><rect width="176" height="99" rx="8"/></clipPath>
+    <g id="balloon">
+      <path fill="url(#silk)" d="M-10 47C-20 31-49 13-49-17C-49-47-26-62 0-62S49-47 49-17C49 13 20 31 10 47Z"/>
+      <path fill="#fff1ad" d="M-9 47C-25 19-38 10-38-18Q-38-56-7-62C-23-53-24-34-24-17C-24 13-15 26-6 47Z"/>
+      <path fill="#ffbd51" d="M-2 47C-7 16-11-49 0-62C18-46 10 19 3 47Z"/>
+      <path fill="#f78043" d="M7 47C22 16 41-37 10-61C49-46 44-6 30 16L10 47Z"/>
+      <path fill="#702038" opacity=".52" d="M-39 12Q0 34 39 12L10 47H-10Z"/>
+      <path stroke="#51283d" stroke-width="1.5" fill="none" d="M-9 47L-6 57M9 47L6 57M0 47V57"/>
+      <path fill="#41253c" d="M-11 44H11L9 49H-9ZM-8 56H8L6 65H-6Z"/>
+      <path fill="#ffcf75" d="M-8 56H-3V64H-6Z"/>
+    </g>
+    <path id="fir" d="M0 0L-3 13H-2L-6 23H-4L-9 34H-6L-12 47H-2V52H2V47H12L6 34H9L4 23H6L2 13H3Z"/>
+    <g id="shot">
+      <rect width="544" height="306" fill="url(#sky)"/>
+      <circle cx="206" cy="147" r="63" fill="#ffda81" opacity=".25"/>
+      <circle cx="206" cy="147" r="48" fill="#fff4bf"/>
+      <path fill="#ffddb1" opacity=".52" d="M0 52L87 62L143 63L78 67L0 64ZM267 58L358 48L331 56L387 54L309 61ZM423 80L544 55V69L495 77ZM22 95L83 86L138 92L185 93L114 97ZM231 112L313 100L345 104L274 110Z"/>
+      <path fill="#a86779" d="M0 129L36 115L69 142L115 122L160 156L175 152L211 174L260 142L271 147L313 114L332 130L354 128L378 154L440 112L467 129L504 94L544 123V230H0Z"/>
+      <path fill="#ffd6a4" d="M260 142L271 147L313 114L296 138L292 134L273 152ZM440 112L425 137L415 132L378 154ZM504 94L487 124L482 119L465 132Z"/>
+      <path fill="#755572" d="M0 98L24 119L49 121L87 154L113 148L171 179L193 180L219 193L242 184L262 181L293 158L322 166L416 134L435 144L494 110L544 98V225H0Z"/>
+      <path fill="#484269" d="M0 115L53 148L79 155L140 185L207 208L276 199L327 176L374 182L426 168L473 142L544 127V234H0Z"/>
+      <path fill="#273557" d="M0 149L63 166L125 199L179 213L250 219L357 202L404 190L445 189L544 152V244H0Z"/>
+      <rect y="219" width="544" height="87" fill="url(#lake)"/>
+      <path fill="#fff0b3" d="M166 220H248L194 224L228 226L202 229L245 230L188 233L217 237L160 235L191 231L176 228L198 226ZM182 240H225L196 244L245 246L176 248L207 245ZM158 255L213 252L206 255L236 256ZM187 268L253 266L231 270ZM136 277H214L165 280ZM168 289L234 291L209 293Z"/>
+      <path fill="#524768" d="M544 216L457 210L396 224L294 229L409 233L333 241L473 244L544 232ZM0 211L66 219L160 223L82 230L127 239L0 250Z"/>
+      <path stroke="#ffe7ac" stroke-width="1.6" opacity=".8" d="M75 241H129M233 235H300M257 249H374M115 262H159M272 259H326M213 280H279M328 272H372M268 294H305"/>
+      <g fill="#162941">
+        <path d="M0 193L51 214L99 231L123 232L141 236H0ZM544 175L478 203L457 216L352 226H544Z"/>
+        <use xlink:href="#fir" transform="translate(22 153) scale(1.3)"/><use xlink:href="#fir" transform="translate(41 180) scale(.8)"/>
+        <use xlink:href="#fir" transform="translate(61 197) scale(.6)"/><use xlink:href="#fir" transform="translate(75 206) scale(.4)"/>
+        <use xlink:href="#fir" transform="translate(460 195) scale(.5)"/><use xlink:href="#fir" transform="translate(481 182) scale(.7)"/>
+        <use xlink:href="#fir" transform="translate(492 170) scale(.9)"/><use xlink:href="#fir" transform="translate(514 141) scale(1.4)"/>
+      </g>
+      <g fill="#0d1b30">
+        <path d="M0 219L38 241L117 267L154 287L199 306H0ZM544 216L495 229L451 255L395 267L351 292L311 306H544Z"/>
+        <use xlink:href="#fir" transform="translate(26 165) scale(1.9)"/><use xlink:href="#fir" transform="translate(52 211) scale(1.2)"/>
+        <use xlink:href="#fir" transform="translate(81 198) scale(1.6)"/><use xlink:href="#fir" transform="translate(109 239) scale(.9)"/>
+        <use xlink:href="#fir" transform="translate(128 252) scale(.8)"/><use xlink:href="#fir" transform="translate(402 236) scale(.85)"/>
+        <use xlink:href="#fir" transform="translate(423 225)"/><use xlink:href="#fir" transform="translate(456 188) scale(1.65)"/>
+        <use xlink:href="#fir" transform="translate(487 192) scale(1.3)"/><use xlink:href="#fir" transform="translate(515 130) scale(2.35)"/>
+      </g>
+      <path fill="none" stroke="#49334e" stroke-width="2.3" stroke-linecap="round" d="M121 83Q128 82 132 88Q135 82 142 81M151 68Q156 68 159 72Q161 67 166 67M96 70Q100 70 103 74Q105 70 109 69"/>
+      <use xlink:href="#balloon" transform="translate(357 105)"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="416" rx="24" fill="#101d2b"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="52" y="119" fill="#fff8e9" font-weight="700" font-size="90" letter-spacing="-4">MiniMax <tspan fill="#ffbe45">H3</tspan></text>
+    <text x="57" y="182" fill="#fff8e9" font-weight="600" font-size="52" letter-spacing="-1.6">Video in ComfyUI</text>
+    <g id="reference-and-prompt">
+      <path stroke="#8ad9e2" stroke-width="4" fill="none" d="M244 273C321 273 269 220 422 220S530 126 604 126"/>
+      <path stroke="#ffbe45" stroke-width="4" fill="none" d="M512 313C575 313 540 234 604 234"/>
+      <rect x="56" y="245" width="192" height="115" rx="14" fill="#25384b" stroke="#52697d" stroke-width="2"/>
+      <g transform="translate(64 253)" clip-path="url(#photo)"><use xlink:href="#shot" transform="scale(.324)"/></g>
+      <rect x="288" y="266" width="224" height="94" rx="14" fill="#25384b" stroke="#52697d" stroke-width="2"/>
+      <text x="308" y="301" fill="#ffbe45" font-size="18" font-weight="700" letter-spacing="2">PROMPT</text>
+      <text x="308" y="335" fill="#fff8e9" font-size="27" font-weight="600">Slow push-in</text>
+    </g>
+    <g id="video" transform="translate(604 36)" clip-path="url(#frame)">
+      <use xlink:href="#shot" transform="translate(-88 -32) scale(1.28)"/>
+      <path d="M23 47V23H47M497 23H521V47M23 259V283H47M497 283H521V259" stroke="#fff8e9" stroke-width="3" opacity=".82" fill="none"/>
+    </g>
+    <g stroke="#101d2b" stroke-width="4">
+      <circle cx="248" cy="273" r="10" fill="#8ad9e2"/><circle cx="604" cy="126" r="10" fill="#8ad9e2"/>
+      <circle cx="512" cy="313" r="10" fill="#ffbe45"/><circle cx="604" cy="234" r="10" fill="#ffbe45"/>
+    </g>
+    <g id="playback" transform="translate(604 373)">
+      <path d="M0-11L18 0L0 11Z" fill="#ffbe45"/>
+      <path stroke="#8ad9e2" stroke-width="4" stroke-linecap="round" d="M40-2V2M48-4V4M56-7V7M64-4V4M72-2V2M80-5V5M88-10V10M96-13V13M104-6V6M112-8V8M120-5V5M128-3V3M136-6V6M144-4V4M152-2V2M160-1V1M168-4V4M176-6V6M184-3V3M192-2V2M200-5V5M208-9V9M216-6V6M224-11V11M232-8V8M240-5V5M248-4V4M256-6V6M264-2V2M272-3V3M280-5V5M288-3V3M296-7V7M304-12V12M312-8V8M320-4V4M328-6V6M336-3V3M344-5V5M352-7V7M360-3V3M368-1V1M376-3V3M384-5V5M392-2V2M400-4V4M408-1V1M416-2V2"/>
+      <text x="544" y="8" text-anchor="end" fill="#fff8e9" font-size="23" font-weight="600" letter-spacing="1">24 FPS</text>
+    </g>
+  </g>
+</svg>
