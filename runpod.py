@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
-BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/5f72e59bda18eb00c1e2d64d6c5a95015bbc0703/'
-NOTEBOOK = '80105a7d45f4d659532c099f77215329800e0c30c52a9dcc33fb28fac963cbdd'
+BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/main/'
+NOTEBOOK = '216b8d677cdf4c90c13bee1b444c73d6617c8242b23c7525a21b9a2fc1df76aa'
 GOAT = '466b28f27887a88a5af79336241fb8eff884b8b6bf966aa8747e94c78df8c972'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -26,7 +26,7 @@ def cells(raw):
     models = ''.join(line for line in models.splitlines(True) if 'minimax_h3_fl2va_pruned_int8_convrot' not in line)
     for k, f in (('GOAT', 'goat'), ('LOOKSHEETS', 'looksheet')):
         models = models.replace(f'response = requests.get({k}, timeout=60)\n        response.raise_for_status()\n        graph = json.loads(response.content)', f"graph = json.loads((root / '{f}-source.json').read_bytes())")
-    nodes = "\n(root / 'h3-nodes.json').write_text(json.dumps(sorted(prepare_nodes())))\n"
+    nodes = f"\nWORKFLOW_BASE = '{BASE}workflows/'\n(root / 'h3-nodes.json').write_text(json.dumps(sorted(prepare_nodes())))\n"
     return install, common + models + '\ndownload_models()', common + models + nodes
 
 
@@ -100,7 +100,9 @@ def setup(hf, civitai):
             raise RuntimeError('Model download failed; see preceding log')
     starter()
     for name, data in extra.items():
-        (APP / 'user/default/workflows' / name).write_bytes(data)
+        dest = APP / 'user/default/workflows' / name
+        if not dest.exists():
+            dest.write_bytes(data)
 
 
 GATE = '''{
@@ -187,7 +189,7 @@ def main():
     if not (16 <= len(password) <= 64 and password.isascii() and password.isprintable() and password.strip() == password):
         sys.exit('Use 16-64 printable ASCII characters without surrounding whitespace for COMFY_PASSWORD')
     os.environ['PATH'] = str(PY.parent) + ':' + os.environ['PATH']
-    ready = ROOT / '.singularity-v3-ready'
+    ready = ROOT / ('.singularity-v3-ready-' + NOTEBOOK[:12])
     if not ready.exists():
         setup(secret('HF_TOKEN').strip(), secret('CIVITAI_TOKEN').strip())
         ready.touch()
@@ -199,7 +201,15 @@ def main():
 def template():
     # The console caps serialized dockerArgs at 4000 characters and edits env values as single lines.
     source = Path(__file__).read_text(encoding='utf-8').split('\ndef template():')[0] + '\nmain()\n'
-    a, b = source.index('def fetch('), source.index('def serve(')
+    here = Path(__file__).resolve().parent
+    if (here / '.git').exists():
+        dirty = subprocess.check_output(['git', 'status', '--porcelain', '--', 'ComfyUI-Colab.ipynb', 'workflows'], cwd=here)
+        if not dirty:
+            revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=here, text=True).strip()
+            source = source.replace(BASE, BASE.replace('/main/', f'/{revision}/'))
+        elif sys.argv[1:] == ['--template']:
+            print('Unpublished files: preview only. Regenerate from the published commit before deploying.', file=sys.stderr)
+    a, b = len(source) // 3, 2 * len(source) // 3
     env = {key: json.dumps(part) for key, part in zip(('H3_CORE', 'H3_SETUP', 'H3_SERVER'), (source[:a], source[a:b], source[b:]))}
     digest = hashlib.sha256(source.encode()).hexdigest()
     loader = f"""import os,json,hashlib
@@ -228,13 +238,32 @@ if __name__ == '__main__':
             verified((here / 'workflows' / name).read_bytes(), digest)
         for script in scripts:
             compile(script, '<cell>', 'exec')
-        assert scripts[1].count('= True #@param') == 8 and 'fl2va_pruned' not in scripts[1]
+        assert scripts[1].count('= True #@param') == 9 and 'fl2va_pruned' not in scripts[1]
+        assert 'download_fast_h3 = True' in scripts[2]
+        import ast
+        manifest = next(n.value for n in ast.parse(scripts[2]).body if isinstance(n, ast.Assign) and
+                        getattr(n.targets[0], 'id', None) == 'FAST_WORKFLOWS')
+        fast = ast.literal_eval(manifest)
+        assert len(fast) == 3
+        for name, digest in fast.items():
+            graph = json.loads(verified((here / 'workflows' / name).read_bytes(), digest))
+            nodes = {n['id']: n for n in graph['nodes']}
+            for link, src, out, dest, inp, kind in graph['links']:
+                assert link in nodes[src]['outputs'][out]['links'] and nodes[dest]['inputs'][inp]['link'] == link
+            edges = {(dest, nodes[dest]['inputs'][inp]['name']): src for _, src, _, dest, inp, _ in graph['links']}
+            assert nodes[271]['type'] == 'LiteCaFeatureCache' and edges[124, 'model'] == 271
+            assert nodes[274]['type'] == 'MiniMaxH3CrispVAELoader'
+            assert edges[276, 'on_true'] == 274 and edges[276, 'on_false'] == 119
+            assert edges[136, 'vae'] == edges[122, 'vae'] == 276 and edges[121, 'vae'] == 120
+            assert edges[272 if 'SELFLIFT' in name else 126, 'model'] == 271
+            if 163 in nodes:
+                assert edges[edges[163, 'guider'], 'model'] == 152
         assert "tag = latest(repo)['tag_name']" in scripts[0], 'ComfyUI must follow the latest release'
         assert 'requests.get(GOAT' not in scripts[2] and 'goat-source.json' in scripts[2]
         args, env = template()
         command = json.loads(args)
         probe = subprocess.run([sys.executable, *command['entrypoint'][1:], *command['cmd']], env={**os.environ, **env, 'RUNPOD_POD_ID': ''}, capture_output=True, text=True)
         assert probe.returncode == 1 and probe.stderr.strip() == 'Run on a Runpod GPU Pod or use --check', probe.stderr
-        print(f'Pinned notebook, GOAT and launcher verified. dockerArgs: {len(args)}/4000 characters.')
+        print(f'Notebook, workflow checksums, three FAST graphs and launcher verified. dockerArgs: {len(args)}/4000 characters.')
     else:
         main()

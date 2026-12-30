@@ -8,7 +8,7 @@ Run ComfyUI on a Colab GPU and open it in your browser. **Run all** installs the
 
 1. [Open the notebook in Google Colab][colab] and sign in to Google if prompted. No upload is needed.
 2. Under **Runtime → Change runtime type**, select an NVIDIA GPU. The notebook requests an A100 and High-RAM, but you can use another [available Colab GPU](https://research.google.com/colaboratory/faq.html).
-3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~42 GiB) and adds the [RES4LYF](https://github.com/ClownsharkBatwing/RES4LYF) samplers and schedulers. You can also select [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism), [GOAT Director](#pm-goat-director), [Steppe H3 Video](#steppe-h3-video) or the [TaoMate RefVSR](#taomate-refvsr) upscaler nodes or [H3 Look Sheet](#h3-look-sheet). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
+3. In cell 3, select workflows **before** choosing **Runtime → Run all**. Image to Video is on by default (~42 GiB) and adds the [RES4LYF](https://github.com/ClownsharkBatwing/RES4LYF) samplers and schedulers. You can also select [Singularity V3 FAST](#singularity-v3-fast), [Face Fix](#pixelai-h3-face-fix), [Perfect Face Refine](#h3-perfect-face-refine), [GOAT Realism](#minimax-h3-goat-realism), [GOAT Director](#pm-goat-director), [Steppe H3 Video](#steppe-h3-video) or the [TaoMate RefVSR](#taomate-refvsr) upscaler nodes or [H3 Look Sheet](#h3-look-sheet). Uncheck `download_minimax_h3` if you don't need Image to Video. Leave all boxes unchecked to skip downloads. Wait for **✅ ComfyUI is ready**.
 4. Click **Open ComfyUI** and sign in as `comfy` with the password shown in the cell. The `/colab` page opens ComfyUI automatically. If the link doesn’t open, paste the full address into a new tab.
 
 **The spinning cell is normal.** Leave it running to keep ComfyUI online, and keep its output private. The first launch may show a black loading screen before the editor opens.
@@ -29,6 +29,23 @@ In ComfyUI, open **Templates**, search for [MiniMax H3: Image to Video](https://
 Cell 3 checks free disk space and verifies SHA-256 checksums. Rerunning it in the same VM reuses verified files. A fresh VM needs the full download again.
 
 Downloads work without an account. To use gated models or get higher Hub rate limits, add a [Hugging Face read token](https://huggingface.co/settings/tokens) as a Colab secret named `HF_TOKEN` (🔑 in the left sidebar) and allow notebook access. The notebook picks it up automatically.
+
+## Singularity V3 FAST
+
+Check `download_fast_h3` in cell 3, then open **Workflows** and choose a file below. For FAST alone, uncheck `download_minimax_h3`; neither the Steppe nor the face workflow boxes are needed. The rebuilt Runpod launcher includes all three alongside the originals. Before the files are published, upload the three JSONs to `/content/` in Colab before running cell 3. The notebook verifies the same SHA-256 checksums for local and downloaded copies.
+
+| Workflow | Sampling and output |
+|---|---|
+| [FAST](./workflows/H3_Singularity_Image_to_Video-FAST.json) | Start here. Heun, 8-step Turbo, 1.5× latent upscale with uncached refinement, 24 fps. |
+| [SELFLIFT-FAST](./workflows/H3_Singularity_Image_to_Video-SELFLIFT-FAST.json) | Euler with beta scheduling and Sol sparse attention. Four steps at half resolution, four at the selected size, 24 fps. |
+| [STEPPE-FAST](./workflows/H3_Singularity_Image_to_Video-STEPPE-FAST.json) | Heun, 8-step Turbo, then Steppe doubles width, height and frame rate to 48 fps. |
+
+Upload a picture and describe motion using `<Picture 1>`. Seeds are fixed for comparison, including Steppe's own seed. Change the seed or choose **randomize** for new takes. The [two-stage reference](https://github.com/amao2001/ganloss-latent-space/blob/be0fe2e7cd11f21109cd2b62af560789fdf1142c/workflow/2026-12-28%20liteca%2Bcrisp%20vae/h3_acc_ref2va_2_stage_with_liteca_withcrispnode.json) uses [SelfLift](https://github.com/facok/comfyui-SelfLift); these variants use the same Singularity V3 pruned INT8 model and Pika Flex Turbo HD LoRA.
+
+- **Sampling:** select the green [LiteCa Feature Cache](https://github.com/WASasquatch/liteca-comfyui) and press **Ctrl+B** to bypass or restore it. The default is `quality`, start `0.15`, end `0.70`, with caches in system RAM. For more caching try `balanced` with end `1.0`. Leave context windows and SelfLift tiling off. Check the node's step map for actual cache hits.
+- **Video:** turn **Use CrispVAE** off for the stock H3 VAE if decoding runs out of memory or adds unwanted texture. Keep the dedicated [CrispVAE loader](https://github.com/dheeai/ComfyUI-H3-CrispVAE): stock Load VAE silently omits the detail heads. Audio uses the original FP32 VAE in both modes. The combined INT8 encoder/decoder adds 2.23 GiB to a full install. [CrispVAE's license](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE#license) requires separate authorization in the EU, UK, South Korea and US.
+
+To compare quality, use the same picture, prompt, size, duration and seeds with both optimizations off, LiteCa only, CrispVAE only, then both on. Compare faces, motion and speech as well as render time. For full render timings, clear ComfyUI's execution cache between runs; changing only the decoder can reuse earlier work. Speed and memory use on these graphs have not been benchmarked yet.
 
 ## Steppe H3 Video
 
@@ -92,7 +109,7 @@ The saved copy of the pack's example workflow uses Singularity V3 pruned INT8 in
 
 1. Add `HF_TOKEN` (Hugging Face read token), `CIVITAI_TOKEN` (Civitai API key), `OPENAI_API_KEY` (Omniroute key for the Look Sheet captions) and `COMFY_PASSWORD` (16–64 printable ASCII characters, no surrounding whitespace) to [Runpod Secrets](https://console.runpod.io/user/secrets).
 2. In [My Templates](https://console.runpod.io/user/templates), choose **ComfyUI Singularity V3 - RTX 5090**, then select **one RTX 5090** with at least 80 GB host RAM. Set a stop time per deployment. The template doesn't reserve a GPU or set the stop time.
-3. Choose a storage layout. The models take 123.3 GiB.
+3. Choose a storage layout. The models take 123.3 GiB without FAST or about 125.5 GiB including [FAST](#singularity-v3-fast).
 
    | Layout | `/workspace` | `/workspace-global` | Models live on | When the pod stops |
    | --- | --- | --- | --- | --- |
@@ -111,7 +128,7 @@ Use **Workflows → H3_Singularity_Image_to_Video.json** for a single reference 
 
 Use NVIDIA Pod image `runpod/pytorch:3.1.0-cu1320-torch2150-ubuntu2404`, a CUDA 13.2 or compatible newer host, 80 GB container disk and 300 GB persistent disk mounted at `/workspace-global`. In **HTTP Ports**, set **Port** to `8188` and **Label** to `ComfyUI`. Disable SSH and Jupyter. Map each secret above to its matching environment variable, e.g. `HF_TOKEN` = `{{ RUNPOD_SECRET_HF_TOKEN }}`. Set `CUDA_HOME=/usr/local/cuda` and `TORCH_CUDA_ARCH_LIST=12.0` for this GPU.
 
-From the repository root, run [runpod.py](./runpod.py) with `--check` to test the launcher without deploying, then with `--template` to print the fields. If you use RTK, use its `proxy` mode to avoid truncating the output.
+From a clean checkout of the published commit, run [runpod.py](./runpod.py) with `--check` to test the launcher without deploying, then with `--template` to print the fields. The generated template pins downloads to the checkout's commit; don't deploy a preview from an edited notebook or workflow. If you use RTK, use its `proxy` mode to avoid truncating the output.
 
 1. Paste only the JSON object after **Container Start Command:** into that field. The whole Python file exceeds Runpod's 4,000-character `dockerArgs` limit.
 2. Add `H3_CORE`, `H3_SETUP` and `H3_SERVER` as ordinary environment variables. Copy each value after its colon, **including the surrounding double quotes**. These are launcher code, not secrets.
