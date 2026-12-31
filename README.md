@@ -6,6 +6,8 @@ Turn a still image and a motion prompt into a video with sound using **MiniMax H
 
 [![Open the ComfyUI notebook in Google Colab](./assets/readme/open-colab.svg)][colab]
 
+[Open the Runpod template: ComfyUI Singularity V3 on an RTX 5090](https://console.runpod.io/deploy?template=ipijmz3yhk)
+
 [Colab](#start-a-session) · [Runpod](#runpod-singularity-v3-on-an-rtx-5090) · [Workflows](#choose-a-workflow) · [FAST](#singularity-v3-fast)
 
 ## Start a session
@@ -169,7 +171,7 @@ The saved copy of the pack's example workflow uses Singularity V3 pruned INT8 in
 New pods include the original Singularity workflows and all four [FAST variants](#singularity-v3-fast). The launcher downloads about **125.5 GiB** of models on an empty volume. Review the [CrispVAE license](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE#license) before deploying.
 
 1. In [Runpod Secrets](https://console.runpod.io/user/secrets), set `HF_TOKEN` (Hugging Face read token), `CIVITAI_TOKEN` (Civitai API key) and `COMFY_PASSWORD` (16–64 printable ASCII characters, no surrounding whitespace). For [Look Sheet captions](#h3-look-sheet), set `OPENAI_API_KEY` to your Omniroute key.
-2. Open [ComfyUI Singularity V3 - RTX 5090](https://console.runpod.io/deploy?template=ipijmz3yhk). Select **one RTX 5090** with at least 80 GB host RAM. Set a stop time for this deployment.
+2. Open the [Runpod template](https://console.runpod.io/deploy?template=ipijmz3yhk) (**ComfyUI Singularity V3 - RTX 5090**). Select **one RTX 5090** with at least 80 GB host RAM. Set a stop time for this deployment.
 3. Keep the **80 GB container disk** for ComfyUI. Mount the **300 GB volume disk** at `/workspace-global` for models. If you attach a global volume instead, it replaces the volume disk. Keep **Set overrides → Volume mount path** at `/workspace-global`. A global volume at `/workspace` breaks installation because it doesn't support the required file permissions.
 4. Wait for `ComfyUI ready` in the logs. Open the printed `/open` URL and sign in as `comfy` with `COMFY_PASSWORD`. If a failed login was cached, try a private window.
 
