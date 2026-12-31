@@ -148,6 +148,12 @@ The [Realism V2 LoRA](https://civitai.com/models/3041489) (Base H3 file, 71 MB) 
 
 Open **Workflows → H3_GOAT_Realism.json**. Upload **Reference picture 1**, write the prompt, set the draft size (the final video is twice that size) and the duration, then run it. Switch on extra pictures, voice clips or **VIDEO REFERENCE 1** (a 2–15 s clip, `<Video 1>` in the prompt) with **Ctrl+B**. The first pass uses `heun`, which gave livelier faces and motion than `lcm` in our cartoon test. For faster drafts, set the **Sampler: heun** node to `lcm`. The notes inside the workflow explain the prompt tags. The saved copy comes from [`workflows/H3_GOAT_Realism.json`](./workflows/H3_GOAT_Realism.json) and is fetched from this repo's `main` branch. It points its upscaler loader at `minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors`.
 
+Keep the default **960×544** draft for a 1920×1088 final video. These notes come from tests of one 13-second cartoon scene on an RTX PRO 6000 (96 GB):
+
+- **Blocking videos:** for complex camera moves or staging, use a plain grey 3D blocking clip as `<Video 1>`. A colored clip passed its 3D look on to the cartoon. Export the clip at **960×544** and 24 fps. A 1280×720 clip took 11 minutes in pass 1, against about 6 at 960×544 and under 2 with no video. Render one shot at a time, because cuts drifted and one close-up went missing in a four-shot clip. The characters also copy the stand-ins' movement, so stiff blocking gives stiff animation.
+- **Tiling:** with enough VRAM, turn **enable_tiling** off in the **PASS 2** sampler. With a reference video, pass 2 took 127 seconds instead of 176. We haven't tested this on a 32 GB card, so leave it on there. Raising **tile_overlap** only adds work.
+- **Samplers:** `res_2s` from RES4LYF is a slower alternative to `heun` in pass 1. It took 1.8 times as long, with similar quality. Keep `euler` in pass 2, where `res_2s` added colored fringes to the ink lines.
+
 Cell 3 adds the pinned [Goohai MiniMax H3 Integration](https://github.com/goohai/Goohai-MiniMax-H3_Integration) pack (GPL-3.0) for the second-pass tiled sampler, plus KJNodes and VideoHelperSuite. If SageAttention fails to build, open **H3_GOAT_Realism_no_Sage.json** instead.
 
 ## PM GOAT Director
