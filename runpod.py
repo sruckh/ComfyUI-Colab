@@ -180,6 +180,13 @@ def secret(name):
     return value
 
 
+def link_loras(shared, local):
+    for src in shared.glob('*.safetensors'):
+        dest = local / src.name
+        if not dest.is_symlink() and not dest.exists() and src.is_file():
+            dest.symlink_to(src)
+
+
 def main():
     if not os.environ.get('RUNPOD_POD_ID'):
         sys.exit('Run on a Runpod GPU Pod or use --check')
@@ -195,6 +202,7 @@ def main():
         ready.touch()
     os.environ.pop('HF_TOKEN', None)
     os.environ.pop('CIVITAI_TOKEN', None)
+    link_loras(Path('/workspace-global/models/loras'), APP / 'models/loras')
     serve(password)
 
 
@@ -262,6 +270,17 @@ if __name__ == '__main__':
                 assert edges[edges[163, 'guider'], 'model'] == 152
         assert "tag = latest(repo)['tag_name']" in scripts[0], 'ComfyUI must follow the latest release'
         assert 'requests.get(GOAT' not in scripts[2] and 'goat-source.json' in scripts[2]
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp, patch.object(Path, 'symlink_to', autospec=True) as link:
+            local = Path(tmp)
+            shared = local / 'shared'
+            link_loras(shared, local)
+            shared.mkdir()
+            (shared / 'extra.safetensors').touch()
+            (shared / 'existing.safetensors').touch()
+            (local / 'existing.safetensors').touch()
+            link_loras(shared, local)
+            link.assert_called_once_with(local / 'extra.safetensors', shared / 'extra.safetensors')
         args, env = template()
         command = json.loads(args)
         probe = subprocess.run([sys.executable, *command['entrypoint'][1:], *command['cmd']], env={**os.environ, **env, 'RUNPOD_POD_ID': ''}, capture_output=True, text=True)
