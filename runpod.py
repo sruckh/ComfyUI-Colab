@@ -6,7 +6,7 @@ ROOT = Path('/workspace')
 APP = ROOT / 'ComfyUI'
 PY = ROOT / 'comfy-venv/bin/python'
 BASE = 'https://raw.githubusercontent.com/sruckh/ComfyUI-Colab/main/'
-NOTEBOOK = 'dae2abbd8910c73da859355d1c26732816950dc3289116df1a1a9aa579d9adf1'
+NOTEBOOK = 'd0e9b40b7b56519e4363b8b7bafa9341f00e2760dfd02d34f8c18719730778fa'
 GOAT = '8b1f402e632f6c92d18707c6cb5266f5d66660054d058c9bbfabb406a068c0c4'
 REALISM = '6fa5c209518719fbe32945c8424d0c74a975308e980ef436962ac3ff706b5357'
 CADDY = 'a563843e11cbce39c557bd429ebb787d56f49d51d9bbb3292cd9b36b37a60cdf'
@@ -246,7 +246,7 @@ if __name__ == '__main__':
             verified((here / 'workflows' / name).read_bytes(), digest)
         for script in scripts:
             compile(script, '<cell>', 'exec')
-        assert scripts[1].count('= True #@param') == 9 and 'fl2va_pruned' not in scripts[1]
+        assert scripts[1].count('= True #@param') == 10 and 'fl2va_pruned' not in scripts[1]
         assert 'download_fast_h3 = True' in scripts[2]
         import ast
         manifest = next(n.value for n in ast.parse(scripts[2]).body if isinstance(n, ast.Assign) and

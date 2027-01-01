@@ -58,6 +58,7 @@ The default models don't require an account. For gated files or higher Hub rate 
 | Build a continuous take from segments | [GOAT Director](#pm-goat-director) |
 | Fix a face in a clip or refine one during generation | [Face Fix](#pixelai-h3-face-fix) or [Perfect Face Refine](#h3-perfect-face-refine) |
 | Show a person wearing an outfit from several angles | [H3 Look Sheet](#h3-look-sheet) |
+| Change the acting in a face video and use the head to guide H3 | [PixelEasel GNM Studio](#pixeleasel-gnm-studio) |
 
 ## Singularity V3 FAST
 
@@ -124,6 +125,14 @@ Cell 3 installs [ComfyUI-H3LookSheets 1.4](https://github.com/shisa84/ComfyUI-H3
 
 </details>
 
+## PixelEasel GNM Studio
+
+Check `download_pixeleasel` in cell 3. It installs [ComfyUI-PixelEasel 0.3.1](https://github.com/pixel-easel/ComfyUI-PixelEasel/tree/29195bfd72217b7587065e86861c5a377bc793bd) (Apache-2.0) and its one requirement, `ai-edge-litert`. GNM Studio reads the face in a video, lets you change the acting, and makes a 3D head video plus depth, normal and landmark maps. It downloads Google's GNM head (54 MB) when you press the button in the node, and the face reader (33 MB) the first time it reads a photo or video, into `models/gnm/`. On Runpod, if the global volume already holds `models/gnm/gnm_head_v4.npz`, the launcher links `models/gnm/` to it, so nothing downloads. Put new GNM files on the global volume by hand: the pack's own download can't save there.
+
+Open **PixelEasel_GNM_Change_the_Acting.json** under **Workflows**. The pack's other five examples are under **Templates → ComfyUI-PixelEasel**, and the [guide](https://github.com/pixel-easel/ComfyUI-PixelEasel/blob/main/docs/GNM_GUIDE.md) explains every button.
+
+To guide H3 with the new acting, choose **Same as input** in GNM Studio and save the head video. Then open [GOAT Realism](#minimax-h3-goat-realism), upload the head video to **VIDEO REFERENCE 1**, switch it on with **Ctrl+B**, and use a photo of the person as **Reference picture 1**. In the prompt, describe what the face muscles do, not the emotion. GNM makes only a head: no hair, body or hands, and only one clearly visible face per video. Long clips and all maps need a lot of memory. Only use faces of people who agreed.
+
 ## PixelAI H3 Face Fix
 
 Check `download_face_fix` in cell 3. Allow **~75 GiB** of free space for Face Fix alone or **~113 GiB** with Image to Video after installing ComfyUI. Both use the same audio and video VAEs. Choose a high-RAM runtime with a large NVIDIA GPU if available.
@@ -183,7 +192,7 @@ New pods include the original Singularity workflows and all four [FAST variants]
 - **[STEPPE](./workflows/H3_Singularity_Image_to_Video-STEPPE.json)** saves one clip at twice the draft width, height and frame rate (48 fps).
 - **[TAOMATE](./workflows/H3_Singularity_Image_to_Video-TAOMATE.json)** runs two reference-guided steps at the final resolution. It saves a 24 fps clip at 2× size, adjustable up to 3× with **Float (upscale factor)**. If `comfy kitchen attention` is unavailable, bypass **Model Attention Backend** and **Block Sparse Attention** with **Ctrl+B**.
 
-The launcher also installs both Singularity V3 variants, the face workflows, GOAT Realism, GOAT Director, Steppe H3 Video, Look Sheet and RES4LYF. The volume caches Hugging Face models and compatible SageAttention builds. **Videos and edited workflows are on the container disk, not the model volume.**
+The launcher also installs both Singularity V3 variants, the face workflows, GOAT Realism, GOAT Director, Steppe H3 Video, Look Sheet, PixelEasel GNM Studio and RES4LYF. The volume caches Hugging Face models and compatible SageAttention builds. **Videos and edited workflows are on the container disk, not the model volume.**
 
 <details>
 <summary>Rebuild the public template from runpod.py</summary>
